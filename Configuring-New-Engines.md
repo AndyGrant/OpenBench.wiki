@@ -129,7 +129,7 @@ The above configuration creates a default test mode called "STC", and sets the o
 | Field | Explanation |
 | ----- | ----------- |
 | ``"options"`` | Default settings for the Dev and Base engines |
-| ``"timecontrol"`` | Default time control. Can be Fischer or cyclic time. Fixed nodes, time, and depth, are supported with N=, MT=, and D= respectively. |
+| ``"timecontrol"`` | Default time control. Can be Fischer, cyclic time, or Fixed nodes/time/depth, supported by N=, MT=, and D= |
 | ``"report_rate"`` | How many games to play at a time before updating the server with the results. |
 | ``"workload_size"`` | How many games to play, per concurrency, when a worker accepts a test. |
 | ``"games"`` | Sets the test to be a Fixed Games test instead of SPRT, and sets the number of games to be played. |
