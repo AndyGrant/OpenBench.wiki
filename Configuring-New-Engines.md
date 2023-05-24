@@ -28,12 +28,22 @@ Your makefile must have a few arguments in order to be successful. Firstly, you 
 
 If your engine supports NNUE, the Network must be embedded into the engine at compile time. The Client will have downloaded and saved the Network file before hand, and will add ``EVALFILE=/path/to/network`` as a final argument. Failure to adhere to all of these requirements will likely prevent your engine from running on an OpenBench framework.
 
-## Private Engines:
+## Private Engines
 
 When executing the bench for a private engine that uses Neural Networks, the Client will invoke ``./engine "setoption name EvalFile value /path/to/file" "bench" "quit"`` from the command line. If the engine is not using a Neural Network via OpenBench, then the command will be the same as it was for public engines. Again, there is an expectation that your engine will quit after the final nodes and nps values have been reported. 
 
-The process by which a Client will obtain the engine binaries is significantly more complicated for Private engines. For starters, all Clients must have a file named ``credentials.engine-name`` in the same directory as ``Client.py``. This needs to be a Github PAT that grants read permissions for Actions/Workflows. These credentials will be used to download binaries that are compiled by CI workflows. The Server must also have a file named ``credentials.engine-name``, in the root directory, with read and write permissions for Actions/Workflows.
+The process by which a Client will obtain the engine binaries is significantly more complicated for Private engines. The main process is that the repository will have workflows that run, which create static binaries of the engine. The OpenBench server will check for the existance of these artifacts before starting a test. The OpenBench Client will determine which of the binaries it needs, and then download it. This process is broken into three steps.
+
+### Client Requirements
+
+All Clients must have a ``credentials.engine-name`` file in the same directory as ``Client.py``, if they are to be given a workload for any particular private engine. This file will contain a Github Personal Access Token, granting rights to read repository meta-data and actions. This is best done with a fine-grained token. On startup, the Client will ask the Server for a list of private engines. The Client will then report whether it was able to find tokens for each engine. If the Client did not find a token, it will not request a workload for the engine.
+
+### Server Requirements
+
+Simiarly, the Server must have a ``credentials.engine-name`` file in the root directory (alongside ``manage.py``). This token must have read access to repository meta-data, as well as read & write access to actions. When creating a test, the server will check to see if a workflow has been executed on each branch, producing binaries files that can be downloaded by the Client. The server will put the test in an "awaiting" state, and check for those artifacts periodically. 
+
+For starters, all Clients must have a file named ``credentials.engine-name`` in the same directory as ``Client.py``. This needs to be a Github PAT that grants read permissions for Actions/Workflows. These credentials will be used to download binaries that are compiled by CI workflows. The Server must also have a file named ``credentials.engine-name``, in the root directory, with read and write permissions for Actions/Workflows.
 
 
 
-## Configuration JSON:
+## Configuration JSON
