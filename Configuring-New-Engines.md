@@ -91,7 +91,7 @@ The ``bounds`` field is the default testing bounds for SPRT tests. This does not
     },
 ```
 
-As explained in the public engines section, public engines must specify a Makefile path, a list of compilers with optional version requirements, and then a list of required CPU instruction sets. If the Makefile is in the root directory of the repository, then ``path`` should be set to ``''``. The ``cpuflags`` field may be set to ``[]``, if no requirements are desired.
+As explained in the public engines section, public engines must specify a Makefile path, a list of compilers with optional version requirements, and then a list of required CPU instruction sets. If the Makefile is in the root directory of the repository, then ``path`` should be set to ``""`. The ``cpuflags`` field may be set to ``[]``, if no requirements are desired.
 
 ```
     "build" : {
@@ -107,3 +107,31 @@ Once again, private engines must list each set of 4 binaries that they expect th
 
 ### Test Mode Configuration
 
+There are a number of common types of tests that are run on OpenBench and Fishtest frameworks. Most engines usually have an "STC", or Short Time Control setting, as well as an "LTC", or Long Time Control setting. In the following screenshot below, there are additional options for running "SMP", or Multi-threaded tests, "Regression" tests, and also "Simplification" tests. The Engine config file determines which test modes will have "default" buttons to create them. Below is an example, followed by some additional possibly options that can be employed.
+
+![image](https://github.com/AndyGrant/OpenBench/assets/11588594/392b4ea0-ff01-4b67-b1ab-6ffdbd47b38a)
+
+```
+    "testmodes" : {
+
+        "STC" : {
+            "options"       : "Threads=1 Hash=8",
+            "timecontrol"   : "10.0+0.1",
+            "report_rate"   : 16,
+            "workload_size" : 32
+        }
+    }
+```
+
+The above configuration creates a default test mode called "STC", and sets the options for both engines, as well as the time control, and some meta information about the test. The following is a list of all possible fields that can be set.
+
+
+| Field | Explanation |
+| ----- | ----------- |
+| ``"options"`` | Default settings for the Dev and Base engines |
+| ``"timecontrol"`` | Default time control. Can be Fischer or cyclic time. Fixed nodes, time, and depth, are supported with N=, MT=, and D= respectively. |
+| ``"report_rate"`` | How many games to play at a time before updating the server with the results. |
+| ``"workload_size"`` | How many games to play, per concurrency, when a worker accepts a test. |
+| ``"games"`` | Sets the test to be a Fixed Games test instead of SPRT, and sets the number of games to be played. |
+| ``"book"`` | Default book, which should appear in ``Books/books.json`` |
+| ``"bounds"`` | Sets the test to be an SPRT test, and sets the bounds |
