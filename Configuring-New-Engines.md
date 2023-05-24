@@ -80,3 +80,27 @@ The configuration JSON, which will be saved into ``Engines/Engine-Name.json``, h
 The ``private`` field is self explanatory, and is set to either ``true`` or ``false``. The ``nps`` field is the speed of the engine when running the benchmark, on a reference machine. Since many machines of different kinds may be connected to OpenBench, it is important to scale them such that they produce similar results. So what is done is an NPS value is produced on a reference machine, say a Ryzen 3700x. Any other machines will perform the same process. If their speeds are slower, then time control arguments in testing will be increased. If their speeds are faster, then time control arguments in testing will be decreased. The ``base`` field specifics the default Base Branch when creating tests. This field is not critical, but will save time when using the site. The ``source`` field is, for private engines, the source of the only valid repository. For all cases, this repository is used on the sidebar to provide links.
 
 The ``bounds`` field is the default testing bounds for SPRT tests. This does not need to be set, but once again saves time. Likewise ``book`` refers to the default Opening Book. ``win_adj`` and ``draw_adj`` define the adjudication parameters to be passed to Cutechess. If you would like no adjudication, this value must be ``"None"``. Otherwise, all values for each field must be included.
+
+### Build Configuration
+
+```
+    "build" : {
+        "path"      : "src",
+        "compilers" : ["clang", "gcc"],
+        "cpuflags"  : ["AVX2", "FMA", "POPCNT"]
+    },
+```
+
+As explained in the public engines section, public engines must specify a Makefile path, a list of compilers with optional version requirements, and then a list of required CPU instruction sets. If the Makefile is in the root directory of the repository, then ``path`` should be set to ``''``. The ``cpuflags`` field may be set to ``[]``, if no requirements are desired.
+
+```
+    "build" : {
+        "artifacts" : [
+            "linux-avx2-popcnt",   "linux-avx2-pext",
+            "linux-avx512-popcnt", "linux-avx512-pext"
+        ]
+    },
+```
+
+Once again, private engines must list each set of 4 binaries that they expect the ``openbench.yml`` workflow to produce. Linux, and Windows, are the supported platforms at this time, with hope for Darwin in the future. This build system is fairly new, and is subject to change in the future, to become more flexible.
+
