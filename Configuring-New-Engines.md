@@ -42,8 +42,52 @@ All Clients must have a ``credentials.engine-name`` file in the same directory a
 
 Simiarly, the Server must have a ``credentials.engine-name`` file in the root directory (alongside ``manage.py``). This token must have read access to repository meta-data, as well as read & write access to actions. When creating a test, the server will check to see if a workflow has been executed on each branch, producing binaries files that can be downloaded by the Client. The server will put the test in an "awaiting" state, and check for those artifacts periodically. 
 
-For starters, all Clients must have a file named ``credentials.engine-name`` in the same directory as ``Client.py``. This needs to be a Github PAT that grants read permissions for Actions/Workflows. These credentials will be used to download binaries that are compiled by CI workflows. The Server must also have a file named ``credentials.engine-name``, in the root directory, with read and write permissions for Actions/Workflows.
+### Repository Requirements
 
+The repository must contain an ``openbench.yml`` workflow. This workflow will produce an assortment of binaries. At the time of writing this, there are up to 12 possible binaries that can be desired. All binaries for a given operating system must be present. The binaries are a combination of the following: ``windows/linux/darwin``, ``avx2/avx512``, ``popcnt/pext``. Below is an example portion of the config file, for an engine that is intended to run only on Linux systems. The Server will check for the existence of each of these artifacts, as mentioned above.
 
+```
+    "build" : {
+        "artifacts" : [
+            "linux-avx2-popcnt",   "linux-avx2-pext",
+            "linux-avx512-popcnt", "linux-avx512-pext"
+        ]
+    },
+```
+
+Ideally, these workflows will run whenever a commit is pushed, but this is not a requirement. For ease of use, the following is a sample workflow, which produces the desired binaries, for a hypothetical private version of Ethereal. We note that the Neural Network is not embedded here. This is to avoid massively inflating the size of the binaries. Lastly, we note that the sha of the commit is included in the binary name. The ultimate format is ``sha-osplatform-avx2_or_avx512-popcnt_or_pext``
+
+```
+name: OpenBench Build
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build_and_archive:
+    name: Build and Archive
+    strategy:
+      matrix:
+        os: [ubuntu-latest]
+        nnue_flags: [avx2, avx512]
+        cpu_flags: [popcnt, pext]
+
+    runs-on: ${{ matrix.os }}
+    steps:
+    - name: Setup Linux GCC ${{ matrix.version }}
+      uses: egor-tensin/setup-gcc@v1
+      with:
+        version: 11
+        platform: x86
+    - name: Clone Ethereal
+      uses: actions/checkout@v3
+    - name: Build Ethereal ${{ matrix.flags }}
+      run: make EVALFILE=none CC=gcc static=1 ${{ matrix.nnue_flags }}=1 ${{ matrix.cpu_flags }}=1
+    - name: Archive ${{ matrix.nnue_flags }}-${{ matrix.cpu_flags }}
+      uses: actions/upload-artifact@v3
+      with:
+        name: ${{ github.sha }}-linux-${{ matrix.nnue_flags }}-${{ matrix.cpu_flags }}
+        path: ethereal
+```
 
 ## Configuration JSON
