@@ -26,7 +26,7 @@ In order to obtain binary files of engines, a Client will pull the source code f
 
 Your makefile must have a few arguments in order to be successful. Firstly, you must support ``CXX=`` for setting the compiler for C++ engines. For all other engines, ``CC=`` must be supported. Additionally, ``EXE=`` must be supported to control the final binary file name. The trailing .exe is optional for Windows systems.
 
-If your engine supports NNUE, the Network must be embedded into the engine at compile time. The Client will have downloaded and saved the Network file before hand, and will add ``EVALFILE=/path/to/network`` as a final argument. Failure to Adhere to all of these requirements will likely prevent your engine from running on an OpenBench framework.
+If your engine supports NNUE, the Network must be embedded into the engine at compile time. The Client will have downloaded and saved the Network file before hand, and will add ``EVALFILE=/path/to/network`` as a final argument. Failure to adhere to all of these requirements will likely prevent your engine from running on an OpenBench framework.
 
 ## Private Engines:
 
