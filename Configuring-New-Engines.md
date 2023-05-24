@@ -113,7 +113,6 @@ There are a number of common types of tests that are run on OpenBench and Fishte
 
 ```
     "testmodes" : {
-
         "STC" : {
             "options"       : "Threads=1 Hash=8",
             "timecontrol"   : "10.0+0.1",
@@ -123,7 +122,7 @@ There are a number of common types of tests that are run on OpenBench and Fishte
     }
 ```
 
-The above configuration creates a default test mode called "STC", and sets the options for both engines, as well as the time control, and some meta information about the test. The following is a list of all possible fields that can be set.
+The above configuration creates a default test mode called "STC", and sets the options for both engines, as well as the time control, and some meta information about the test. The following is a list of all possible fields that can be set. Support for additional options being set in this way is desired. 
 
 
 | Field | Explanation |
