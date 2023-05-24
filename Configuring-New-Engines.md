@@ -104,3 +104,6 @@ As explained in the public engines section, public engines must specify a Makefi
 
 Once again, private engines must list each set of 4 binaries that they expect the ``openbench.yml`` workflow to produce. Linux, and Windows, are the supported platforms at this time, with hope for Darwin in the future. This build system is fairly new, and is subject to change in the future, to become more flexible.
 
+
+### Test Mode Configuration
+
