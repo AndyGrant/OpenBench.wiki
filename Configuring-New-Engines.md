@@ -32,7 +32,7 @@ If your engine supports NNUE, the Network must be embedded into the engine at co
 
 When executing the bench for a private engine that uses Neural Networks, the Client will invoke ``./engine "setoption name EvalFile value /path/to/file" "bench" "quit"`` from the command line. If the engine is not using a Neural Network via OpenBench, then the command will be the same as it was for public engines. Again, there is an expectation that your engine will quit after the final nodes and nps values have been reported. 
 
-The process by which a Client will obtain the engine binaries is significantly more complicated for Private engines. The main process is that the repository will have workflows that run, which create static binaries of the engine. The OpenBench server will check for the existance of these artifacts before starting a test. The OpenBench Client will determine which of the binaries it needs, and then download it. This process is broken into three steps.
+The process by which a Client will obtain the engine binaries is significantly more complicated for Private engines. The main process is that the repository will have workflows that run, which create static binaries of the engine. The OpenBench server will check for the existance of these artifacts before starting a test. The OpenBench Client will determine which of the binaries it needs, and then download it. This process is broken into three steps. In all examples below, ``credentials.engine-name`` should be in all lowercase, with any spaces removed.
 
 ### Client Requirements
 
@@ -60,3 +60,23 @@ Ideally, these workflows will run whenever a commit is pushed, but this is not a
 
 
 ## Configuration JSON
+
+The configuration JSON, which will be saved into ``Engines/Engine-Name.json``, has three major parts. All fields listed below must be set, even if to empty values. For private engines, the ``source`` repository is the only repository that may be used for development of the engine at this time, due to the difficulty of having many access tokens. We will explore Ethereal's configuration file.
+
+### General Configuration
+
+```
+    "private"  : false,
+    "nps"      : 1050000,
+    "base"     : "master",
+    "source"   : "https://github.com/AndyGrant/Ethereal",
+
+    "bounds"   : "[0.00, 3.00]",
+    "book"     : "Pohl.epd",
+    "win_adj"  : "movecount=3 score=400",
+    "draw_adj" : "movenumber=40 movecount=8 score=10",
+```
+
+The ``private`` field is self explanatory, and is set to either ``true`` or ``false``. The ``nps`` field is the speed of the engine when running the benchmark, on a reference machine. Since many machines of different kinds may be connected to OpenBench, it is important to scale them such that they produce similar results. So what is done is an NPS value is produced on a reference machine, say a Ryzen 3700x. Any other machines will perform the same process. If their speeds are slower, then time control arguments in testing will be increased. If their speeds are faster, then time control arguments in testing will be decreased. The ``base`` field specifics the default Base Branch when creating tests. This field is not critical, but will save time when using the site. The ``source`` field is, for private engines, the source of the only valid repository. For all cases, this repository is used on the sidebar to provide links.
+
+The ``bounds`` field is the default testing bounds for SPRT tests. This does not need to be set, but once again saves time. Likewise ``book`` refers to the default Opening Book. ``win_adj`` and ``draw_adj`` define the adjudication parameters to be passed to Cutechess. If you would like no adjudication, this value must be ``"None"``. Otherwise, all values for each field must be included.
