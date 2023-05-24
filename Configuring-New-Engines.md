@@ -30,4 +30,10 @@ If your engine supports NNUE, the Network must be embedded into the engine at co
 
 ## Private Engines:
 
+When executing the bench for a private engine that uses Neural Networks, the Client will invoke ``./engine "setoption name EvalFile value /path/to/file" "bench" "quit"`` from the command line. If the engine is not using a Neural Network via OpenBench, then the command will be the same as it was for public engines. Again, there is an expectation that your engine will quit after the final nodes and nps values have been reported. 
+
+The process by which a Client will obtain the engine binaries is significantly more complicated for Private engines. For starters, all Clients must have a file named ``credentials.engine-name`` in the same directory as ``Client.py``. This needs to be a Github PAT that grants read permissions for Actions/Workflows. These credentials will be used to download binaries that are compiled by CI workflows. The Server must also have a file named ``credentials.engine-name``, in the root directory, with read and write permissions for Actions/Workflows.
+
+
+
 ## Configuration JSON:
