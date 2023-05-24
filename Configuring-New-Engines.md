@@ -55,39 +55,8 @@ The repository must contain an ``openbench.yml`` workflow. This workflow will pr
     },
 ```
 
-Ideally, these workflows will run whenever a commit is pushed, but this is not a requirement. For ease of use, the following is a sample workflow, which produces the desired binaries, for a hypothetical private version of Ethereal. We note that the Neural Network is not embedded here. This is to avoid massively inflating the size of the binaries. Lastly, we note that the sha of the commit is included in the binary name. The ultimate format is ``sha-osplatform-avx2_or_avx512-popcnt_or_pext``
+Ideally, these workflows will run whenever a commit is pushed, but this is not a requirement. For ease of use, the following is a sample workflow, which produces the desired binaries, for a hypothetical private version of Ethereal: [Sample openbench.yml](https://github.com/AndyGrant/OpenBench/blob/development/Documentation/openbench.yml). We note that the Neural Network is not embedded here. This is to avoid massively inflating the size of the binaries. Lastly, we note that the sha of the commit is included in the binary name. The ultimate format is ``sha-osplatform-avx2_or_avx512-popcnt_or_pext``
 
-```
-name: OpenBench Build
-on:
-  push:
-  workflow_dispatch:
 
-jobs:
-  build_and_archive:
-    name: Build and Archive
-    strategy:
-      matrix:
-        os: [ubuntu-latest]
-        nnue_flags: [avx2, avx512]
-        cpu_flags: [popcnt, pext]
-
-    runs-on: ${{ matrix.os }}
-    steps:
-    - name: Setup Linux GCC ${{ matrix.version }}
-      uses: egor-tensin/setup-gcc@v1
-      with:
-        version: 11
-        platform: x86
-    - name: Clone Ethereal
-      uses: actions/checkout@v3
-    - name: Build Ethereal ${{ matrix.flags }}
-      run: make EVALFILE=none CC=gcc static=1 ${{ matrix.nnue_flags }}=1 ${{ matrix.cpu_flags }}=1
-    - name: Archive ${{ matrix.nnue_flags }}-${{ matrix.cpu_flags }}
-      uses: actions/upload-artifact@v3
-      with:
-        name: ${{ github.sha }}-linux-${{ matrix.nnue_flags }}-${{ matrix.cpu_flags }}
-        path: ethereal
-```
 
 ## Configuration JSON
