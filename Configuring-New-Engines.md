@@ -10,7 +10,7 @@ The output of your engine is parsed in the function ``parse_bench_output(stream)
 
 Your engine must exit nicely when closed by error, by Cutechess, by python, or by any other means. This can be verified by checking for hanging processes. Generally, this is achieved by making sure the engine exits if the stdin pipe closes at any point. Often times, machines connected to OpenBench instances are not monitored, and the creation of zombie processes is detrimental. 
 
-## Public Engines:
+## Public Engines
 
 When executing the bench for a public engine, the Client will invoke ``./engine bench`` from the command line. There is an expectation that your engine will exit after the bench has finished, and after the final nodes and nps values have been reported. If you run the Client with 32 threads, then 32 copies of your engine will have benches executed simultaneously.
 
