@@ -1,5 +1,3 @@
-[![npm module\](https://rawgit.com/wiki/adriantanasa/github-wiki-sidebar/images/github-wiki-sidebar.svg)](https://www.npmjs.com/package/github-wiki-side bar)
-
   * [Home](./Home)
   * [Overview](./Overview)
   * [Running Your Own Client](./Running-Your-Own-Client)
