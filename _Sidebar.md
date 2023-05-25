@@ -1,4 +1,4 @@
-[![npm module\](https://rawgit.com/wiki/adriantanasa/gi thub-wiki-sidebar/images/github-wiki-sidebar.svg)](https://www.npmjs.com/package/github-wiki-side bar)
+[![npm module\](https://rawgit.com/wiki/adriantanasa/github-wiki-sidebar/images/github-wiki-sidebar.svg)](https://www.npmjs.com/package/github-wiki-side bar)
 
   * [Home](./Home)
   * [Overview](./Overview)
