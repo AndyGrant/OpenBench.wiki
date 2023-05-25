@@ -4,6 +4,9 @@
   * [Running Your Own Instance](./Running-Your-Own-Instance)
   * [Configuring New Engines](./Configuring-New-Engines)
     * [Basic Requirements](./Configuring-New-Engines#basic-requirements)
+    * [Public Engines](./Configuring-New-Engines#public-engines)
+    * [Private Engines](./Configuring-New-Engines#private-engines)
+    * [Configuration JSON](./Configuring-New-Engines#configuration-json)
   * [Typical OpenBench Workflow](./Typical-OpenBench-Workflow)
 
 
