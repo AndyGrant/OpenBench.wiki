@@ -17,11 +17,11 @@ When executing the bench for a public engine, the Client will invoke ``./engine 
 In order to obtain binary files of engines, a Client will pull the source code from github, and attempt to compile it. This is aided by the configuration file of the engine, which will contain fields like listed below. The ``path`` value refers to the location in the project structure of the Makefile. Make is used as the universal build tool, even if your project would not otherwise be built by Make. The ``compilers`` value is a list of compilers, with optional version requirements, that are sufficient for building the engine. Lastly, the ``cpuflags`` value is a list of instruction sets that are necessary to build the engine. Typically, this list only contains ``"POPCNT"``, but can contain more if desired. For example, in the below config, this engine requires AVX2 support, and as a result, machines without support will not be asked to build this engine.
 
 ```
-    "build" : {
-        "path"      : "build",
-        "compilers" : ["g++>=9.0.0", "clang++>=14.0.0"],
-        "cpuflags"  : ["AVX2", "FMA", "POPCNT"]
-    },
+"build" : {
+    "path"      : "build",
+    "compilers" : ["g++>=9.0.0", "clang++>=14.0.0"],
+    "cpuflags"  : ["AVX2", "FMA", "POPCNT"]
+},
 ```
 
 Your makefile must have a few arguments in order to be successful. Firstly, you must support ``CXX=`` for setting the compiler for C++ engines. For all other engines, ``CC=`` must be supported. Additionally, ``EXE=`` must be supported to control the final binary file name. The trailing .exe is optional for Windows systems.
@@ -47,12 +47,12 @@ Simiarly, the Server must have a ``credentials.engine-name`` file in the root di
 The repository must contain an ``openbench.yml`` workflow. This workflow will produce an assortment of binaries. At the time of writing this, there are up to 12 possible binaries that can be desired. All binaries for a given operating system must be present. The binaries are a combination of the following: ``windows/linux/darwin``, ``avx2/avx512``, ``popcnt/pext``. Below is an example portion of the config file, for an engine that is intended to run only on Linux systems. The Server will check for the existence of each of these artifacts, as mentioned above.
 
 ```
-    "build" : {
-        "artifacts" : [
-            "linux-avx2-popcnt",   "linux-avx2-pext",
-            "linux-avx512-popcnt", "linux-avx512-pext"
-        ]
-    },
+"build" : {
+    "artifacts" : [
+        "linux-avx2-popcnt",   "linux-avx2-pext",
+        "linux-avx512-popcnt", "linux-avx512-pext"
+    ]
+},
 ```
 
 Ideally, these workflows will run whenever a commit is pushed, but this is not a requirement. For ease of use, the following is a sample workflow, which produces the desired binaries, for a hypothetical private version of Ethereal: [Sample openbench.yml](https://github.com/AndyGrant/OpenBench/blob/development/Documentation/openbench.yml). We note that the Neural Network is not embedded here. This is to avoid massively inflating the size of the binaries. Lastly, we note that the sha of the commit is included in the binary name. The ultimate format is ``sha-osplatform-avx2_or_avx512-popcnt_or_pext``
@@ -66,15 +66,15 @@ The configuration JSON, which will be saved into ``Engines/Engine-Name.json``, h
 ### General Configuration
 
 ```
-    "private"  : false,
-    "nps"      : 1050000,
-    "base"     : "master",
-    "source"   : "https://github.com/AndyGrant/Ethereal",
+"private"  : false,
+"nps"      : 1050000,
+"base"     : "master",
+"source"   : "https://github.com/AndyGrant/Ethereal",
 
-    "bounds"   : "[0.00, 3.00]",
-    "book"     : "Pohl.epd",
-    "win_adj"  : "movecount=3 score=400",
-    "draw_adj" : "movenumber=40 movecount=8 score=10",
+"bounds"   : "[0.00, 3.00]",
+"book"     : "Pohl.epd",
+"win_adj"  : "movecount=3 score=400",
+"draw_adj" : "movenumber=40 movecount=8 score=10",
 ```
 
 The ``private`` field is self explanatory, and is set to either ``true`` or ``false``. The ``nps`` field is the speed of the engine when running the benchmark, on a reference machine. Since many machines of different kinds may be connected to OpenBench, it is important to scale them such that they produce similar results. So what is done is an NPS value is produced on a reference machine, say a Ryzen 3700x. Any other machines will perform the same process. If their speeds are slower, then time control arguments in testing will be increased. If their speeds are faster, then time control arguments in testing will be decreased. The ``base`` field specifics the default Base Branch when creating tests. This field is not critical, but will save time when using the site. The ``source`` field is, for private engines, the source of the only valid repository. For all cases, this repository is used on the sidebar to provide links.
@@ -84,22 +84,22 @@ The ``bounds`` field is the default testing bounds for SPRT tests. This does not
 ### Build Configuration
 
 ```
-    "build" : {
-        "path"      : "src",
-        "compilers" : ["clang", "gcc"],
-        "cpuflags"  : ["AVX2", "FMA", "POPCNT"]
-    },
+"build" : {
+    "path"      : "src",
+    "compilers" : ["clang", "gcc"],
+    "cpuflags"  : ["AVX2", "FMA", "POPCNT"]
+},
 ```
 
 As explained in the public engines section, public engines must specify a Makefile path, a list of compilers with optional version requirements, and then a list of required CPU instruction sets. If the Makefile is in the root directory of the repository, then ``path`` should be set to ``""`. The ``cpuflags`` field may be set to ``[]``, if no requirements are desired.
 
 ```
-    "build" : {
-        "artifacts" : [
-            "linux-avx2-popcnt",   "linux-avx2-pext",
-            "linux-avx512-popcnt", "linux-avx512-pext"
-        ]
-    },
+"build" : {
+    "artifacts" : [
+        "linux-avx2-popcnt",   "linux-avx2-pext",
+        "linux-avx512-popcnt", "linux-avx512-pext"
+    ]
+},
 ```
 
 Once again, private engines must list each set of 4 binaries that they expect the ``openbench.yml`` workflow to produce. Linux, and Windows, are the supported platforms at this time, with hope for Darwin in the future. This build system is fairly new, and is subject to change in the future, to become more flexible.
@@ -112,14 +112,14 @@ There are a number of common types of tests that are run on OpenBench and Fishte
 ![image](https://github.com/AndyGrant/OpenBench/assets/11588594/392b4ea0-ff01-4b67-b1ab-6ffdbd47b38a)
 
 ```
-    "testmodes" : {
-        "STC" : {
-            "options"       : "Threads=1 Hash=8",
-            "timecontrol"   : "10.0+0.1",
-            "report_rate"   : 16,
-            "workload_size" : 32
-        }
+"testmodes" : {
+    "STC" : {
+        "options"       : "Threads=1 Hash=8",
+        "timecontrol"   : "10.0+0.1",
+        "report_rate"   : 16,
+        "workload_size" : 32
     }
+}
 ```
 
 The above configuration creates a default test mode called "STC", and sets the options for both engines, as well as the time control, and some meta information about the test. The following is a list of all possible fields that can be set. Support for additional options being set in this way is desired. 
