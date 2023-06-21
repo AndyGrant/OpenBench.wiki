@@ -91,7 +91,7 @@ The ``bounds`` field is the default testing bounds for SPRT tests. This does not
 },
 ```
 
-As explained in the public engines section, public engines must specify a Makefile path, a list of compilers with optional version requirements, and then a list of required CPU instruction sets. If the Makefile is in the root directory of the repository, then ``path`` should be set to ``""`. The ``cpuflags`` field may be set to ``[]``, if no requirements are desired.
+As explained in the public engines section, public engines must specify a Makefile path, a list of compilers with optional version requirements, and then a list of required CPU instruction sets. If the Makefile is in the root directory of the repository, then ``path`` should be set to ``""``. The ``cpuflags`` field may be set to ``[]``, if no requirements are desired.
 
 ```
 "build" : {
