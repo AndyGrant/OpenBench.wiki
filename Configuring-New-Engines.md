@@ -36,7 +36,7 @@ The process by which a Client will obtain the engine binaries is significantly m
 
 ### Client Requirements
 
-All Clients must have a ``credentials.engine-name`` file in the same directory as ``Client.py``, if they are to be given a workload for any particular private engine. This file will contain a Github Personal Access Token, granting rights to read repository meta-data and actions. This is best done with a fine-grained token. On startup, the Client will ask the Server for a list of private engines. The Client will then report whether it was able to find tokens for each engine. If the Client did not find a token, it will not request a workload for the engine.
+All Clients must have a ``credentials.engine-name`` file in the same directory as ``Client.py``, if they are to be given a workload for any particular private engine. This file will contain a Github Personal Access Token, granting rights to read repository **meta-data** and **actions**. This is best done with a fine-grained token. On startup, the Client will ask the Server for a list of private engines. The Client will then report whether it was able to find tokens for each engine. If the Client did not find a token, it will not request a workload for the engine.
 
 ### Server Requirements
 
