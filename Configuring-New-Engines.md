@@ -32,7 +32,7 @@ If your engine supports NNUE, the Network must be embedded into the engine at co
 
 When executing the bench for a private engine that uses Neural Networks, the Client will invoke ``./engine "setoption name EvalFile value /path/to/file" "bench" "quit"`` from the command line. If the engine is not using a Neural Network via OpenBench, then the command will be the same as it was for public engines. Again, there is an expectation that your engine will quit after the final nodes and nps values have been reported. 
 
-The process by which a Client will obtain the engine binaries is significantly more complicated for Private engines. The main process is that the repository will have workflows that run, which create static binaries of the engine. The OpenBench server will check for the existance of these artifacts before starting a test. The OpenBench Client will determine which of the binaries it needs, and then download it. This process is broken into three steps. In all examples below, ``credentials.engine-name`` should be in all lowercase, with any spaces removed.
+The process by which a Client will obtain the engine binaries is significantly more complicated for Private engines. The main process is that the repository will have workflows that run, which create static binaries of the engine. The OpenBench Server will check for the existance of these artifacts before starting a test. The OpenBench Client will determine which of the binaries is most optimal for it, and then download it. This process is broken into three steps. In all examples below, ``credentials.engine-name`` should be in all lowercase, with any spaces removed.
 
 ### Client Requirements
 
@@ -40,24 +40,40 @@ All Clients must have a ``credentials.engine-name`` file in the same directory a
 
 ### Server Requirements
 
-Simiarly, the Server must have a ``credentials.engine-name`` file in the root directory (alongside ``manage.py``). This token must have read access to repository meta-data, as well as read & write access to actions. When creating a test, the server will check to see if a workflow has been executed on each branch, producing binaries files that can be downloaded by the Client. The server will put the test in an "awaiting" state, and check for those artifacts periodically. 
+Similarly, the Server must have a ``credentials.engine-name`` file in the root directory (alongside ``manage.py``). This token must have read access to repository **meta-data** and **code**, as well as read & write access to **actions**, . When creating a test, the Server will check to see if a workflow has been executed on each branch, producing binaries files that can be downloaded by the Client. The server will put the test in an "awaiting" state, and check for those artifacts periodically. 
 
 ### Repository Requirements
 
-The repository must contain an ``openbench.yml`` workflow. This workflow will produce an assortment of binaries. At the time of writing this, there are up to 12 possible binaries that can be desired. All binaries for a given operating system must be present. The binaries are a combination of the following: ``windows/linux/darwin``, ``avx2/avx512``, ``popcnt/pext``. Below is an example portion of the config file, for an engine that is intended to run only on Linux systems. The Server will check for the existence of each of these artifacts, as mentioned above.
+The repository must contain an workflow named ``openbench.yml``. This workflow will produce one or more statically compiled binaries of your engine, without any NNUE weights embedded. A Client will retrieve the list of artifact(s) created by this workflow, and select from that list the most optimal. There are 3 dimensions of artifact selection: Operating System, Vector Instruction Set, Bit Instruction Set. Below we list out the possible values for each of those dimensions
+
+| Name | Requirements |
+| ---- | ------------------ |
+| windows | Python's `platform.system().lower()` matches `"windows"` |
+| linux | Python's `platform.system().lower()` matches `"linux"` |
+| darwin | Python's `platform.system().lower()` matches `"darwin"` |
+||
+| ssse3 | `SSSE3 `|
+| sse4 | All previous flags and  `SSE4_1`, `SSE4_2`,  |
+| avx | All previous flags and `AVX` |
+| avx2 | All previous flags and `AVX2`, `FMA` |
+| avx512 | All previous flags and `AVX512BW`, `AVX512DQ`, `AVX512F` |
+| vnni | All previous flags and `AVX512_VNNI` |
+| | 
+| popcnt | `POPCNT` |
+| pext | `BMI2` and not an AMD Ryzen chip, except for the 7B12 series |
+
+For ease of use, the following is a sample workflow, which produces the desired binaries, for a hypothetical private version of Ethereal: [Sample openbench.yml](https://github.com/AndyGrant/OpenBench/blob/master/Documentation/openbench.yml). It is important to note that the name of each artifact follows this form: `<sha>-<platform>-<vector-flags>-<bit-flags>`. **This is a requirement**.
+
+Ideally, this workflow will run whenever a commit is pushed, but this is not a requirement. We note again that the Neural Network is not embedded here. This is to avoid massively inflating the size of the binaries. It can be observed above that the minimal requirements for any machine connected to OpenBench to use private artifacts is `ssse3-popcnt`. It is important that the lowest quality binary produced by the workflow, has it's requirements reflected in the build configuration. Namely, suppose the `"build"` section of your engine's configuration was as follows:
 
 ```
 "build" : {
-    "artifacts" : [
-        "linux-avx2-popcnt",   "linux-avx2-pext",
-        "linux-avx512-popcnt", "linux-avx512-pext"
-    ]
+    "cpuflags"  : ["AVX2", "FMA", "POPCNT"],
+    "systems"   : ["Linux"]
 },
 ```
 
-Ideally, these workflows will run whenever a commit is pushed, but this is not a requirement. For ease of use, the following is a sample workflow, which produces the desired binaries, for a hypothetical private version of Ethereal: [Sample openbench.yml](https://github.com/AndyGrant/OpenBench/blob/master/Documentation/openbench.yml). We note that the Neural Network is not embedded here. This is to avoid massively inflating the size of the binaries. Lastly, we note that the sha of the commit is included in the binary name. The ultimate format is ``sha-osplatform-avx2_or_avx512-popcnt_or_pext``
-
-
+It would be critical to ensure that your workflow produces at least a `sha-linux-avx2-popcnt` binary or worse. Otherwise you might allow a worker to accept a test, for which no valid artifacts exist to use. Finally, we point out a critical short coming: There is no distinction between x86 and ARM at this time. This means that Darwin workers might not nicely fit into this schema. Furthermore, any ARM CPU will fail to find any of the required system flags listed above. At this time, it is not advised to use ARM machines on OpenBench with private engines. Pull Requests are welcome to address this.
 
 ## Configuration JSON
 
@@ -92,18 +108,6 @@ The ``bounds`` field is the default testing bounds for SPRT tests. This does not
 ```
 
 As explained in the public engines section, public engines must specify a Makefile path, a list of compilers with optional version requirements, and then a list of required CPU instruction sets. If the Makefile is in the root directory of the repository, then ``path`` should be set to ``""``. The ``cpuflags`` field may be set to ``[]``, if no requirements are desired.
-
-```
-"build" : {
-    "artifacts" : [
-        "linux-avx2-popcnt",   "linux-avx2-pext",
-        "linux-avx512-popcnt", "linux-avx512-pext"
-    ]
-},
-```
-
-Once again, private engines must list each set of 4 binaries that they expect the ``openbench.yml`` workflow to produce. Linux, and Windows, are the supported platforms at this time, with hope for Darwin in the future. This build system is fairly new, and is subject to change in the future, to become more flexible.
-
 
 ### Test Mode Configuration
 
