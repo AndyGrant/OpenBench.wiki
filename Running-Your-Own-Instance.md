@@ -6,11 +6,13 @@ The instructions below assume you are working on a recent Ubuntu system. Most of
 
 ### Step 1. Install python-mysqlclient
 
-In order to interface with MySQL, django relies on the `mysqlclient` pip3 package. This can be installed via `pip3 install mysqlclient`. Below are some potential errors that you may encounter. 
+In order to interface with MySQL, Django relies on the `mysqlclient` pip3 package. This can be installed via `pip3 install mysqlclient`. Below are some potential errors that you may encounter. 
 
-If you encounter `Exception: Can not find valid pkg-config name`, you can try to update some non-python packages to resolve dependency issues with `sudo apt-get install python3-dev default-libmysqlclient-dev`. If this still does not work, you'll want to explicitly set MYSQLCLIENT_CFLAGS and MYSQLCLIENT_LDFLAGS, as per the error message. The following is an example that works on a typical Ubuntu system. You'll want to verify that the file paths are correct. ``sudo MYSQLCLIENT_CFLAGS="-I/usr/include/mysql" MYSQLCLIENT_LDFLAGS="-L/usr/lib/x86_64-linux-gnu -lmysqlclient"``. 
+If you encounter `Exception: Can not find valid pkg-config name`, you can try to update some non-python packages to resolve dependency issues with `sudo apt-get install python3-dev default-libmysqlclient-dev`. 
 
-After attempting any of the remedies, try again to install the `mysqlclient` package. 
+If this still does not work, you'll want to explicitly set ``MYSQLCLIENT_CFLAGS`` and ``MYSQLCLIENT_LDFLAGS``, as per the error message. The following is an example that works on a typical Ubuntu system. ``sudo MYSQLCLIENT_CFLAGS="-I/usr/include/mysql" MYSQLCLIENT_LDFLAGS="-L/usr/lib/x86_64-linux-gnu -lmysqlclient"``. You'll want to verify that the file paths are correct.
+
+After attempting any of the remedies, try again to install the `python-mysqlclient` package. 
 
 ### Step 2. Backup the sqlite3 Database
 
