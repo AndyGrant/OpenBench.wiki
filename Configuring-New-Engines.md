@@ -14,13 +14,14 @@ Your engine must exit nicely when closed by error, by Cutechess, by python, or b
 
 When executing the bench for a public engine, the Client will invoke ``./engine bench`` from the command line. There is an expectation that your engine will exit after the bench has finished, and after the final nodes and nps values have been reported. If you run the Client with 32 threads, then 32 copies of your engine will have benches executed simultaneously.
 
-In order to obtain binary files of engines, a Client will pull the source code from github, and attempt to compile it. This is aided by the configuration file of the engine, which will contain fields like listed below. The ``path`` value refers to the location in the project structure of the Makefile. Make is used as the universal build tool, even if your project would not otherwise be built by Make. The ``compilers`` value is a list of compilers, with optional version requirements, that are sufficient for building the engine. Lastly, the ``cpuflags`` value is a list of instruction sets that are necessary to build the engine. Typically, this list only contains ``"POPCNT"``, but can contain more if desired. For example, in the below config, this engine requires AVX2 support, and as a result, machines without support will not be asked to build this engine.
+In order to obtain binary files of engines, a Client will pull the source code from github, and attempt to compile it. This is aided by the configuration file of the engine, which will contain fields like listed below. The ``path`` value refers to the location in the project structure of the Makefile. Make is used as the universal build tool, even if your project would not otherwise be built by Make. The ``compilers`` value is a list of compilers, with optional version requirements, that are sufficient for building the engine. The ``cpuflags`` value is a list of instruction sets that are necessary to build the engine. Typically, this list only contains ``"POPCNT"``, but can contain more if desired. For example, in the below config, this engine requires AVX2 support, and as a result, machines without support will not be asked to build this engine. Lastly, ``systems`` refers to the Operating Systems you wish to support. The options are `Linux`, `Windows`, and `Darwin`.
 
 ```
 "build" : {
     "path"      : "build",
     "compilers" : ["g++>=9.0.0", "clang++>=14.0.0"],
-    "cpuflags"  : ["AVX2", "FMA", "POPCNT"]
+    "cpuflags"  : ["AVX2", "FMA", "POPCNT"],
+    "systems"   : ["Linux", "Windows", "Darwin"]
 },
 ```
 
@@ -103,7 +104,8 @@ The ``bounds`` field is the default testing bounds for SPRT tests. This does not
 "build" : {
     "path"      : "src",
     "compilers" : ["clang", "gcc"],
-    "cpuflags"  : ["AVX2", "FMA", "POPCNT"]
+    "cpuflags"  : ["AVX2", "FMA", "POPCNT"],
+    "systems"   : ["Linux", "Windows", "Darwin"]
 },
 ```
 
