@@ -52,5 +52,12 @@ The `Test Mode` dropdown allows for `SPRT` tests, and for `Fixed Games` tests. F
 
 `Syzygy WDL` allows you to require a Worker to have the Syzygy WDL Tablebases, which will be provided to the engine. This can be disabled. Specific sized tablebases can be enforced. Or simply we can use `"Optional"` to let the Worker use whatever it has. Generally it is considered a poor idea to use Syzygy WDL, unless you are specifically testing something. This is because the read times for the tablebases, with so many concurrent games, can produce slowdowns.
 
+### Adjudication Settings
 
+In order to save time, it is common practice to adjudicate games. This should be done aggressively, so long as the accuracy of adjudication remains very high. That can be measured independently. OpenBench provides three possible mechanisms to adjudicate:
 
+`Syzygy Adj.` uses the Syzygy WDL tablebases to adjudicate the games via Cutechess. Like the `Syzygy WDL` option, this can be disabled, set to a specific size, or left entirely optional. `Optional` is recommended to save time.
+
+`Win Adj.` will adjudicate the game once the engines have exceeded a certain margin for a number of moves. The format of this option is `movecount=N score=M`. This can also be set to `None` to disable all adjudication explicitly. Leaving the field blank will produce an error.
+
+`Draw Adj.` will adjudicate the game once the engines have been below certain margin for a number of moves, without a capture or pawn push, after a certain point in the game. The format of this option is `movenumber=P movecount=N score=M`. This can also be set to `None` to disable all adjudication explicitly. Leaving the field blank will produce an error.
