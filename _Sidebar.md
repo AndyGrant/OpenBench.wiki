@@ -8,5 +8,5 @@
   * [Public Engines](./Configuring-New-Engines#public-engines)
   * [Private Engines](./Configuring-New-Engines#private-engines)
   * [Configuration JSON](./Configuring-New-Engines#configuration-json)
-* [Creating Tests](./Creating-Regular-Tests)
-* [Creating Tunes](./Creating-SPSA-Tests)
+* [Creating Tests](./Creating-Tests)
+* [Creating Tunes](./Creating-Tunes)
