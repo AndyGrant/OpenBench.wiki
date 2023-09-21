@@ -1,5 +1,7 @@
 The `Create Test` button on the OpenBench sidebar can be used to create SPRT tests, as well as to play a fixed number of games between two engines. The test creation page has 6 subsections of fields to fill out. The vast majority of this form will be prefilled, if your instance and engine are configured optimally. Below, each subsection will be explained in detail.
 
+When attempting to create a Test, OpenBench will verify all of the input fields, and display error messages for all issues in the web browser. This should help to rectify the issues. Also, OpenBench will display a warning, informing you that the `Base` branch appears to be ahead of the `Dev` branch. This can be ignored, but helps to indicate cases where someone else has pushed to the `Base` branch without your knowledge.
+
 ### Engines
 
 In this field we see four fields: `Dev Engine`, `Dev Source`, `Base Engine`, and `Base Source`. Throughout the entire testing process, we will commonly refer to the two versions of the engines as `Dev` and `Base`. Typically, `Dev` refers to the speculative changes you want to test, and `Base` refers to the current known best, typically `master` or `main`.
