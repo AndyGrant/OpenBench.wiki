@@ -8,4 +8,4 @@
   * [Public Engines](./Configuring-New-Engines#public-engines)
   * [Private Engines](./Configuring-New-Engines#private-engines)
   * [Configuration JSON](./Configuring-New-Engines#configuration-json)
-* [Typical OpenBench Workflow](./Typical-OpenBench-Workflow)
+* [Creating SPSA Tests](./Creating-SPSA-Tests)
