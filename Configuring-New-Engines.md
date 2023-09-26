@@ -16,6 +16,8 @@ When executing the bench for a public engine, the Client will invoke ``./engine 
 
 In order to obtain binary files of engines, a Client will pull the source code from github, and attempt to compile it. This is aided by the configuration file of the engine, which will contain fields like listed below. The ``path`` value refers to the location in the project structure of the Makefile. Make is used as the universal build tool, even if your project would not otherwise be built by Make. The ``compilers`` value is a list of compilers, with optional version requirements, that are sufficient for building the engine. The ``cpuflags`` value is a list of instruction sets that are necessary to build the engine. Typically, this list only contains ``"POPCNT"``, but can contain more if desired. For example, in the below config, this engine requires AVX2 support, and as a result, machines without support will not be asked to build this engine. Lastly, ``systems`` refers to the Operating Systems you wish to support. The options are `Linux`, `Windows`, and `Darwin`.
 
+**Note:** The CPU flags should not contain any `.` or `_` characters. Some systems report there flags differently, and it is possible to see `SSE41`, `SSE4_1`, and `SSE4.1`. A non-complete, but effective solution is to strip all of these characters. Also, the `SSE3` flag can be reported as `PNI` on some systems. It is advised not to include this flag; and generally, `SSSE3` should be considered a minimum requirement. 
+
 ```
 "build" : {
     "path"      : "build",
