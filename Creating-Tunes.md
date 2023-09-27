@@ -18,7 +18,7 @@ An ideal value for `R_end` is `0.0020`. An ideal value for `C_end` might be abou
 
 ### SPSA Hyperparameters
 
-**Alpha**, **Gamma**, and **A-Ratio** are hyperparameters that dictate an analog for "learning rate" and "step size" during the SPSA tune. The default values for `Alpha` and `Gamma` are `0.602` and `0.101` respectively. These are values obtained directly from some of the original SPSA academic papers. The default value for `A-Ratio` is 0.1, which seems reasonable. It is extremely unlikely that you will want to modify these values. If you do, you would not need to be reading this page.
+**Alpha**, **Gamma**, and **A-Ratio** are hyperparameters that dictate an analog for the decay of the "learning rate" and "step size" during the SPSA tune. The default values for `Alpha` and `Gamma` are `0.602` and `0.101` respectively. These are values obtained directly from some of the original SPSA academic papers. The default value for `A-Ratio` is 0.1, which seems reasonable. It is extremely unlikely that you will want to modify these values. If you do, you would not need to be reading this page.
 
 **Pairs-Per** is an analog for workload size. This option determines the number of pairs you must play to evaluate each point; A value of `1` seems to work well for LTC tunes. You might consider raising the value when doing very fast tunes. This is because the fewer games played per workload, the more overhead and downtime is introduced. **Iterations** is simply the number of SPSA-points to fully evaluate.
 
