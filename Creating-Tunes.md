@@ -1,4 +1,4 @@
-The `Create Tune` button on the OpenBench sidebar can be used to create SPSA tunes. The options on this page are very similar to the `Create Test` page. Those options will not be reiterated, and you should refer to the "Creating Tests" wikipage for that information. The tune page adds a few new options, which are explain below. The SPSA Input is explained last. The following is a very short, shallow explanation of what SPSA is. It is included here just to add some context to the rest of this page...
+The `Create Tune` button on the OpenBench sidebar can be used to create SPSA tunes. The options on this page are very similar to the `Create Test` page. Those options will not be reiterated, and you should refer to the "Creating Tests" wikipage for that information. The tune page adds a few new options, which are explain below. The SPSA Input is explained last.
 
 ### Basic Overview of SPSA
 
