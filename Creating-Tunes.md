@@ -44,3 +44,5 @@ eval_scalar_0, float, 1024.0, 512.0, 1536.0, 51.2, 0.002
 ### Final Notes
 
 The UCI protocol does not allow for SPIN options to contain floats. This would make tuning with floats impossible. A workaround is to have your engine report the option as a STRING instead. You can trust that OpenBench will ensure the values are within the [min, max] that was provided through the SPSA Input field. 
+
+Some testing in Torch suggests that using a SINGLE distribution method is superior to MULTIPLE. Our testing was not able to find a meaningful difference between BULK and BATCH reporting. Finally, we did not see a difference in tune quality when limiting the SPSA test to only a handful of workers, vs allowing the entire fleet to work on the test at the same time. 
