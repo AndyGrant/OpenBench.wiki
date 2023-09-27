@@ -2,7 +2,7 @@ The `Create Tune` button on the OpenBench sidebar can be used to create SPSA tun
 
 ### Basic Overview of SPSA
 
-SPSA (Simultaneous Perturbation Stochastic Approximation) is an optimization well-suited for handling a large number of variables, which may or may not be differentiable. The search function is extremely complex, and cannot be tuned using a simple loss function in the same sense that a Neural Network can be trained. 
+SPSA (Simultaneous Perturbation Stochastic Approximation) is an optimization algorithm well-suited for handling a large number of variables, which may or may not be differentiable. The search function is extremely complex, and cannot be tuned using a simple loss function in the same sense that a Neural Network can be trained. As such, we use game-pair results as a proxy for a typical gradient.
 
 Instead, what SPSA does is it takes a set of params `P = { p0, p1, ... }`, and then generates some slightly different, but complimentary, versions. For example, we might come up with `P_white = { p0 + 3, p1 - 1, ... }` and `P_black = { p0 - 3, p1 + 1, ... }`. Then we will play an engine against itself, with one copy getting `P_white`, and the other getting `P_black`. If white wins, we will assume that the shifting of `P` (`{ +3, -1, ... }`) is in the correct direction, and then we will slightly adjust the current value of P. We will repeat this process for hundreds of thousands of games, in the hopes that we will creep towards a more optimal understanding of the variables. More information about that is in the SPSA Methodologies section.
 
