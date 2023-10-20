@@ -56,7 +56,7 @@ The repository must contain an workflow named ``openbench.yml``. This workflow w
 | darwin | Python's `platform.system().lower()` matches `"darwin"` |
 ||
 | ssse3 | `SSSE3 `|
-| sse4 | All previous flags and  `SSE4_1`, `SSE4_2`,  |
+| sse4 | All previous flags and  `SSE41`, `SSE42`,  |
 | avx | All previous flags and `AVX` |
 | avx2 | All previous flags and `AVX2`, `FMA` |
 | avx512 | All previous flags and `AVX512BW`, `AVX512DQ`, `AVX512F` |
@@ -142,3 +142,39 @@ The above configuration creates a default test mode called "STC", and sets the o
 | ``games`` | Sets the test to be a Fixed Games test instead of SPRT, and sets the number of games to be played |
 | ``book`` | Default book, which should appear in ``Books/books.json`` |
 | ``bounds`` | Sets the test to be an SPRT test, and sets the bounds |
+
+### Tune Mode Configuration
+
+Engines are expected to have at least an `"STC"` time control set. The following is an example from Torch:
+
+```
+    "tunemodes" : {
+
+        "STC" : {
+            "options"       : "Threads=1 Hash=16 Minimal=true",
+            "timecontrol"   : "10.0+0.10"
+        },
+
+        "MTC" : {
+            "options"       : "Threads=1 Hash=32 Minimal=true",
+            "timecontrol"   : "30.0+0.30"
+        },
+
+        "LTC" : {
+            "options"       : "Threads=1 Hash=64 Minimal=true",
+            "timecontrol"   : "60.0+0.60"
+        },
+
+        "VLTC" : {
+            "options"       : "Threads=1 Hash=128 Minimal=true",
+            "timecontrol"   : "180.0+1.80"
+        }
+    }
+```
+
+| Field | Explanation |
+| ----- | ----------- |
+| ``options`` | Default settings for the Dev and Base engines |
+| ``timecontrol`` | Default time control. Can be Fischer, cyclic time, or Fixed Nodes, Time, or Depth |
+
+
