@@ -10,3 +10,4 @@
   * [Configuration JSON](./Configuring-New-Engines#configuration-json)
 * [Creating Tests](./Creating-Tests)
 * [Creating Tunes](./Creating-Tunes)
+* [Workload Selection](./Workload-Selection)
