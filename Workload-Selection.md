@@ -14,3 +14,7 @@ When a Client requests a workload from the Server, the Server will filter out an
 1. We will compute the distribution of workers, relative to the throughput of each test. This is done by diving the total number of threads assigned to each workload by the throughput of the workload. We call this the ratio. We compute the fair-ratio, which would be the ratio if all workers had been distributed evenly with respect to their thread count, and each tests' throughput.
 
 2. If the worker's most recent workload is in the list of qualified ones, then it will be repeated, so long as no workload is getting less than 75% of the fair-ratio. Otherwise, the worker will be assigned the workload with the lowest ratio. If multiple workloads share the same lowest ratio, then one will be selected at random.
+
+### Concurrency Settings
+
+The server provides three critical values in the workload JSON response. These are `cutechess-count`, `concurrency-per`, and `games-per-cutechess`. These values are a function of the number of threads and sockets, as well as the nature of the test. They are explained below.
