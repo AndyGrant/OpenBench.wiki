@@ -18,3 +18,5 @@ When a Client requests a workload from the Server, the Server will filter out an
 ### Concurrency Settings
 
 The server provides three critical values in the workload JSON response. These are `cutechess-count`, `concurrency-per`, and `games-per-cutechess`. These values are a function of the number of threads and sockets, as well as the nature of the test. They are explained below.
+
+1. `cutechess-count` indicates the number of cutechess copies that should be running at one time. For a typical workload, where each engine is playing with one thread, `cutechess-count` will be equal to the number of sockets on the worker, as provided via `--nsockets` or `-N` when starting the Client. If the workload is an SPSA tune, using the `MULTIPLE` method of distributing SPSA-points, then `cutechess-count` will be the maximum number of concurrent games divided by two. Finally, if the previous condition is not true, and the workload uses more than 1 thread for either engine, then `cutechess-count` will be set to 1.
