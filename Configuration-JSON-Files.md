@@ -34,7 +34,7 @@ The next three fields are quick settings:
 | `require_login_to_view` | `bool` | Requires a login to view any page other than the login page. Useful for private instances. |
 | `require_manual_registration` | `bool` | Disables the Register page, requiring it to be done manually through the database. |
 
-Next we have a very simple list of books. Each entry here is expected to have a matching json configuration file. In my example, we expect that `Books/Pohl.epd` exists, and that `Books/UHO_4060_v2.epd` exists. On startup, the server will read the corresponding file, and check for errors. 
+Next we have a very simple list of books. Each entry here is expected to have a matching json configuration file. In my example, we expect that `Books/Pohl.epd.json` exists, and that `Books/UHO_4060_v2.epd.json` exists. On startup, the server will read the corresponding file, and check for errors. 
 
 Lastly, we have a very simple list of engines. This behaves in the exact same way as the list of books. We expect to find `Engines/Ethereal.json`, for the example config above. The server will attempt to validate the config, and exit with error messages if there are issues.
 
