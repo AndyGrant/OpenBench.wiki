@@ -29,4 +29,25 @@ $ python3 manage.py createsuperuser
 
 # Run the server and check it out at http://localhost:8000/
 $ python3 manage.py runserver
+```
+
+***
+
+Next, you need to create an OpenBench account. To do this, go the the [registration page](http://localhost:8000/register/). The account you create here will be the account you use to interact with OpenBench. After you've created the account, you'll need to set the permissions for the account, by logging into the [Admin panel](http://localhost:8000/admin/), using the superuser credentials. You'll click on the "Users" text, click on the account you just created, and check the `Staff status` and `Superuser status` fields before saving.
+
+Next, we'll enable this OpenBench account, by using the django-shell. This provides an introduction into how to interact with the database from the command line. The same can be achieved by clicking on the "Profiles" text on the home page of the Admin panel. The instructions below will set the enabled, and the approver fields. The enabled flag allows your account to meaningfully interact with the website. The approver field grants you the ability to approve tests from other users, as well as manage the Networks on the website. 
+
+```python3
+$ python3 manage.py shell
+>>>
+>>> from OpenBench.models import Profile
+>>> p = Profile.objects.get(user__username='Andrew')
+>>> p.enabled = p.approver = True
+>>> p.save()
+```
+
+
+***
+
+
 
