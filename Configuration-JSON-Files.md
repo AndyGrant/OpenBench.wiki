@@ -38,6 +38,9 @@ Next we have a very simple list of books. Each entry here is expected to have a 
 
 Lastly, we have a very simple list of engines. This behaves in the exact same way as the list of books. We expect to find `Engines/Ethereal.json`, for the example config above. The server will attempt to validate the config, and exit with error messages if there are issues.
 
+
+***
+
 ## Engine Configuration: `Engines/<engine>.json`
 
 Engine configurations have four components. Basic settings, Build settings, Test Presets, and Tune Presets. We will break the file into four parts and explain each one as we go, using a minimal version of Ethereal as the example. For full references, dozens of engines have configuration files in `AndyGrant/OpenBench`. 
@@ -114,6 +117,51 @@ This is most commonly used for having and STC and LTC button, for 2-stage testin
         },
     }
 ```
+
+|Name|Tests|Tunes|Description|
+|-|-|-|-|
+|`both_branch`|Yes|No|Sets both the dev_branch and base_branch|
+|`both_bench`|Yes|No|Sets both the dev_bench and base_bench|
+|`both_network`|Yes|No|Sets both the dev_network and base_network|
+|`both_options`|Yes|No|Sets both the dev_options and base_options|
+|`both_time_control`|Yes|No|Sets both the dev_time_control and base_time_control|
+||
+|`dev_branch`|Yes|Yes|Sets the Branch for the Dev Engine|
+|`dev_bench`|Yes|Yes|Sets the Bench for the Dev Engine|
+|`dev_network`|Yes|Yes|Sets the Network for the Dev Engine|
+|`dev_options`|Yes|Yes|Sets the Options for the Dev Engine|
+|`dev_time_control`|Yes|Yes|Sets the Time Control for the Dev Engine|
+||
+|`base_branch`|Yes|Yes|Sets the Branch for the Base Engine|
+|`base_bench`|Yes|Yes|Sets the Bench for the Base Engine|
+|`base_network`|Yes|Yes|Sets the Network for the Base Engine|
+|`base_options`|Yes|Yes|Sets the Options for the Base Engine|
+|`base_time_control`|Yes|Yes|Sets the Time Control for the Base Engine|
+||
+|`test_bounds`|Yes|No|Sets the SPRT elo bounds. Implies an `SPRT` test type|
+|`test_confidence`|Yes|No|Sets the SPRT error bounds. Implies an `SPRT` test type|
+|`test_max_games`|Yes|No|Sets the total games to play. Implies a `GAMES` test type|
+||
+|`spsa_reporting_type`|No|Yes|Either `BULK` or `BATCHED`. See the Creating Tunes wikipage|
+|`spsa_distribution_type`|No|Yes|Etiher `SINGLE` or `MULTIPLE`. See the Creating Tunes wikipage|
+|`spsa_alpha`|No|Yes|See the Creating Tunes wikipage|
+|`spsa_gamma`|No|Yes|See the Creating Tunes wikipage|
+|`spsa_A_ratio`|No|Yes|See the Creating Tunes wikipage|
+|`spsa_pairs_per`|No|Yes|Number of game pairs to play, per point. 
+|`spsa_iterations`|No|Yes|Number of points to evaluate|
+||
+|`book_name`|Yes|Yes|Desired Opening Book|
+|`priority`|Yes|Yes|Refer to the Creating Tests wikipage|
+|`throughput`|Yes|Yes|Refer to the Creating Tests wikipage|
+|`workload_size`|Yes|No|Refer to the Creating Tests wikipage|
+|`syzygy_wdl`|Yes|Yes|Syzygy WDL Tables. `DISABLED`, `OPTINAL`, or `<N>-MAN`|
+||
+|`syzygy_adj`|Yes|Yes|Syzygy Adjudication. `DISABLED`, `OPTINAL`, or `<N>-MAN`|
+|`win_adj`|Yes|Yes|`None`, or `movecount=<X> score=<Y>`|
+|`draw_adj`|Yes|Yes|`None` or `movenumber=<X> movecount=<Y> score=<Z>`|
+
+
+***
 
 ## Book Configuration: `Books/<book>.json`
 
