@@ -6,3 +6,4 @@
 2. [Creating OpenBench Tunes](https://github.com/AndyGrant/OpenBench/wiki/Creating-Tunes)
 
 **Understanding Specifics:**
+1. [How OpenBench Distributes Workloads](https://github.com/AndyGrant/OpenBench/wiki/Workload-Assignment)
