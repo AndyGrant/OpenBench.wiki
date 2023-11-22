@@ -1,6 +1,6 @@
 OpenBench contains three types of configuration .json files. Each type is explained below, and examples are present in the repo for reference. Any changes made to these files requires the server to be restarted. OpenBench will attempt to verify the configuration files on startup, and should exit with error messages in the event of a clearly incorrect configuration.
 
-### Primary Configuration: `Config/config.json`
+## Primary Configuration: `Config/config.json`
 
 The primary configuration file handles enabling books, engines, basic settings, as well as the client-server auto-updating relationship. Below is a minimal configuration file example, with commentary to follow.
 
@@ -38,9 +38,9 @@ Next we have a very simple list of books. Each entry here is expected to have a 
 
 Lastly, we have a very simple list of engines. This behaves in the exact same way as the list of books. We expect to find `Engines/Ethereal.json`, for the example config above. The server will attempt to validate the config, and exit with error messages if there are issues.
 
-### Engine Configuration: `Engines/<engine>.json`
+## Engine Configuration: `Engines/<engine>.json`
 
-### Book Configuration: `Books/<book>.json`
+## Book Configuration: `Books/<book>.json`
 
 Book configurations are by far the most simple. Each opening book will have its own `Books/<book>.json` file. To enable the book, you'll simply include the name of the book in the primary congfiguration file (`Config/config.json`). Below is an example. 
 
