@@ -30,15 +30,90 @@ The first three fields, `client_version`, `client_repo_url`, `client_repo_ref`, 
 The next three fields are quick settings:
 |Name|Type|Description|
 |-|-|-|
-| `use_cross_approval` | bool | Requires another user to approve tests, similar to Fishtest, when set to true. Superusers are exempt. |
-| `require_login_to_view` | bool | Requires a login to view any page other than the login page. Useful for private instances. |
-| `require_manual_registration` | bool | Disables the Register page, requiring it to be done manually through the database. |
+| `use_cross_approval` | `bool` | Requires another user to approve tests, similar to Fishtest, when set to true. Superusers are exempt. |
+| `require_login_to_view` | `bool` | Requires a login to view any page other than the login page. Useful for private instances. |
+| `require_manual_registration` | `bool` | Disables the Register page, requiring it to be done manually through the database. |
 
 Next we have a very simple list of books. Each entry here is expected to have a matching json configuration file. In my example, we expect that `Books/Pohl.epd` exists, and that `Books/UHO_4060_v2.epd` exists. On startup, the server will read the corresponding file, and check for errors. 
 
 Lastly, we have a very simple list of engines. This behaves in the exact same way as the list of books. We expect to find `Engines/Ethereal.json`, for the example config above. The server will attempt to validate the config, and exit with error messages if there are issues.
 
 ## Engine Configuration: `Engines/<engine>.json`
+
+Engine configurations have four components. Basic settings, Build settings, Test Presets, and Tune Presets. We will break the file into four parts and explain each one as we go, using a minimal version of Ethereal as the example. For full references, dozens of engines have configuration files in `AndyGrant/OpenBench`. 
+
+**Basic Settings:**
+```json
+    "private" : false,
+    "nps"     : 1128000,
+    "source"  : "https://github.com/AndyGrant/Ethereal",
+```
+
+|Name|Type|Description|
+|-|-|-|
+| `private` | `bool` | Whether the engine is open source (false), or closed source (true). |
+| `nps` | `int` | Reference speed for the engine to be scaled to. This ensures disparate machines can be aligned. |
+| `source` | `str` | Repo location. Not required, but is used for the sidebar links, and auto-filling workload creation. |
+
+**Build Settings:**
+```json
+    "build" : {
+        "path"      : "src",
+        "compilers" : ["clang", "gcc"],
+        "cpuflags"  : ["AVX2", "FMA", "POPCNT"],
+        "systems"   : ["Windows", "Linux"]
+    },
+```
+
+|Name|Type|Description|
+|-|-|-|
+| `path` | `str` | Location of the `makefile` relative to the root of the repo. Not included for Private engines. |
+| `compilers` | `list[str]` | Acceptable compilers. Optionally may include things like `gcc>=8` to ensure version requirements. |
+| `cpuflags` | `list[str]` | Minimal system requirement CPU instructions. All uppercase, without dots, spaces, or dashes. |
+| `systems` | `list[str]` | List of valid Operating Systems. May include `Windows`, `Linux`, and `Darwin`. |
+
+**Workload Presets:**
+
+Workload presets are used to auto-fill the test and tune creation pages. Each non-default entry in the preset creates a preset button, which can be clicked to immediately fill fields in a default way. When loading a workload creation page, the `default` settings will first be used to initialize the fields. Afterwards, the `STC` settings will, if present. From that point on, manual changes, or manually clicking other presets will allow additional changes.
+
+This is most commonly used for having and STC and LTC button, for 2-stage testing. It can also be used to speed up the creation of any number of tests, such as regression tests, tests against specific versions, tests with specific books, tunes with specific settings, etc. Beneath the json is a list of all supported options. The server will verify the correctness of any supplied config.
+```json
+    "test_presets" : {
+
+        "default" : {
+            "base_branch"     : "master",
+            "book_name"       : "UHO_4060_v2.epd",
+            "test_bounds"     : "[0.00, 3.00]",
+            "test_confidence" : "[0.05, 0.05]",
+            "win_adj"         : "movecount=3 score=400",
+            "draw_adj"        : "movenumber=40 movecount=8 score=10"
+        },
+
+        "STC" : {
+            "both_options"      : "Threads=1 Hash=8",
+            "both_time_control" : "10.0+0.1",
+            "workload_size"     : 32
+        },
+    },
+
+    "tune_presets" : {
+
+        "default" : {
+            "book_name"              : "UHO_4060_v2.epd",
+            "win_adj"                : "movecount=3 score=400",
+            "draw_adj"               : "movenumber=40 movecount=8 score=10",
+            "spsa_reporting_type"    : "BULK",
+            "spsa_distribution_type" : "MULTIPLE",
+            "spsa_iterations"        : 25000,
+            "spsa_pairs_per"         : 8
+        },
+
+        "STC" : {
+            "dev_options"      : "Threads=1 Hash=8",
+            "dev_time_control" : "10.0+0.10"
+        },
+    }
+```
 
 ## Book Configuration: `Books/<book>.json`
 
