@@ -151,6 +151,7 @@ This is most commonly used for having and STC and LTC button, for 2-stage testin
 |`spsa_iterations`|No|Yes|Number of points to evaluate|
 ||
 |`book_name`|Yes|Yes|Desired Opening Book|
+|`upload_pgns`|Yes|Yes|Either `FALSE`, `COMPACT`, or `VERBOSE`|
 |`priority`|Yes|Yes|Refer to the Creating Tests wikipage|
 |`throughput`|Yes|Yes|Refer to the Creating Tests wikipage|
 |`workload_size`|Yes|No|Refer to the Creating Tests wikipage|
