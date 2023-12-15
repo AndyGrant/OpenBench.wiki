@@ -14,7 +14,7 @@ An ideal value for `R_end` is `0.0020`. An ideal value for `C_end` might be abou
 
 **Reporting** has two options, `Bulk` and `Batched`. If `Bulk` is selected, then the worker will finish playing their entire workload before sending back the results. This can be useful, since one motivation for playing more than a single-pair of games per SPSA-point is to get a higher quality estimate of the gradient. If `Batched` is selected, then results are returned for each game-pair, as they are finished. Although note that there is a reporting rate limit for SPSA tests, just like standard tests.
 
-**Distribution** has two options, `Single` and `Multiple`. If `Single` is selected, then the Server will generate only a singular SPSA-point for the Client. If `Multiple` is selected, then the Server will generate one SPSA-point for every two threads on the Client. For example, if you had a 60 thread machine obtain a test with the distribution set to `Singular`, you would, at a minimum, play 1 pairs of games with 60 copies of the sole SPSA-point. If you had set it to `Multiple`, the client would play, at a minimum, 60 pairs of games, with 60 different SPSA-points.
+**Distribution** has two options, `Single` and `Multiple`. If `Single` is selected, then the Server will generate only a singular SPSA-point for the Client. If `Multiple` is selected, then the Server will generate one SPSA-point for every thread on the Client. For example, if you had a 60 thread machine obtain a test with the distribution set to `Singular`, you would, at a minimum, play 1 pairs of games with 60 copies of the sole SPSA-point. If you had set it to `Multiple`, the client would play, at a minimum, 60 pairs of games, with 60 different SPSA-points.
 
 ### SPSA Hyperparameters
 
