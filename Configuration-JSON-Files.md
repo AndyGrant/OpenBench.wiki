@@ -13,6 +13,7 @@ The primary configuration file handles enabling books, engines, basic settings, 
     "use_cross_approval"          : false,
     "require_login_to_view"       : false,
     "require_manual_registration" : false,
+    "balance_engine_throughputs"  : false,
 
     "books" : [
         "Pohl.epd",
@@ -33,6 +34,7 @@ The next three fields are quick settings:
 | `use_cross_approval` | `bool` | Requires another user to approve tests, similar to Fishtest, when set to true. Superusers are exempt. |
 | `require_login_to_view` | `bool` | Requires a login to view any page other than the login page. Useful for private instances. |
 | `require_manual_registration` | `bool` | Disables the Register page, requiring it to be done manually through the database. |
+| `balance_engine_throughputs` | `bool` | Scales throughput of tests, to evenly distribute workers to each Engine |
 
 Next we have a very simple list of books. Each entry here is expected to have a matching json configuration file. In my example, we expect that `Books/Pohl.epd.json` exists, and that `Books/UHO_4060_v2.epd.json` exists. On startup, the server will read the corresponding file, and check for errors. 
 
