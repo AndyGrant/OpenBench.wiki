@@ -1,17 +1,22 @@
-When a Client requests a workload from the Server, the Server will filter out any workloads which the Client is not qualified to complete. From there it will filter out to only include the highest priority of those qualified-workloads. Lastly, from there, a workload will be selected based on the distribution of other works on other workloads, to maintain a balanced distribution of workers.
+There are four critical components at play when a worker requests a workload. 
 
-### Determining Qualified Workloads
-1. Remove any workloads which contain a dev or base engine that is not supported by the Client. This can occur if the Client does not have a sufficiently new compiler to build the engine; does not have the requested CPU instruction sets; does not have an Operating System that is compatible with the engine; does not have a Fine-Grained Access Token for a private engine.
+1. **Priority**: Tests with a higher priority are completed before tests of lower priority, in general. However, this does not strictly mean that the highest priority test will be returned to the worker. The highest priority test, _that the worker is capable of completing_, will be assigned. A worker must have the proper Operating System, CPU Flags, Syzygy requirements, Compiler Versions (public engines), and Fine-grained Tokens (private engines),  to be able to accept a workload. The list of all such highest priority tests that a worker can complete comprises the **candidate assignments.**
 
-2. Remove any workloads with unmet Syzygy requirements. A workload can request up to 7-man Syzygy tablebases for both Adjudication and for WDL during play. Workloads which specifically request certain sized Syzygy tables are generally uncommon, and should be used carefully to account for different hardware configurations.
+2. **Throughput**: Every test has a throughput value associated with it. By default, tests are created with a throughput of 1000. Suppose there is exactly one test running, with `Throughput=1000`. If we want to create another test, and have it get twice a many resources, we would create one with a `Throughput=2000`. This means that ~2/3rds of all resources will go to the new test. If we wanted a third test, which got 1/2 of all resource, we would need to create one with `Throughput=3000`. This is because the total throughput is now 6000, and the test itself has 3000. When summing up the throughput values, we only consider tests in the **candidate assignments.**
 
-3. Remove any workloads that require more threads than we have connected. For a workload where both engines have the same number of threads, this means removing any workloads where our machine does not have the capacity to run at least single concurrent game. For thread-odds workloads, we will artificially cut the number of threads of the Client in half if they are clearly dipping into Hyperthreads, to make that determination. An an example, imagine a 4-core/8-thread CPU. It is capable of playing a workload that is 4 threads vs 4 threads with concurrency=2, and also a workload that is 8 threads vs 8 threads with concurrency=1. It is also capable of playing a workload that 4 threads vs 1 threads with concurrency=1, as we will refuse to use Hyperthreads for smp-odds. Lastly, the worker would refuse a workload that is 8 threads vs 1 threads. This is because one engine would be using hyperthreads, but the other would be getting full cores.
+3. **Engine Balancing**: The `balance_engine_throughputs` option in the main configuration, if enabled, will scale the throughput of all tests for an engine, by dividing by the number of tests that the engine has at once, in the **candidate assignments.** For example, if Ethereal has a two tests at `Priority=1`, and three tests at `Priority=0`, then the throughput will be scaled down by a factor of 2, not by a factor of 5.
 
-### Selecting from Qualified Workloads
+4. **Focus Enabled Workers**: The client has an option, ``--focus ENGINE1 [ENGINE2 ...]`` which allows the user to specify a list of engines which they would prefer to have their machine contribute games towards. If a focused engine appears in the **candidate assignments**, then all non-focused engines will be excluded. Furthermore, the balancing algorithm will **ignore** a machine which is assigned to one of the focused engines, when assigning workloads to non **focus-assigned** workers. This makes it such that connecting your own machines for your own engine will be a strict increase in the resources your tests get. If a machine is given an assignment whose dev engine appears in their focus list, we call this a **focus-assigned** machine
 
-1. We will compute the distribution of workers, relative to the throughput of each workload. This is done by diving the total number of threads assigned to each workload by the throughput of the workload. We call this the ratio. We compute the fair-ratio, which would be the ratio if all workers had been distributed evenly with respect to their thread count, and each workloads' throughput.
 
-2. If the worker's most recent workload is in the list of qualified ones, then it will be repeated, so long as no workload is getting less than 75% of the fair-ratio. Otherwise, the worker will be assigned the workload with the lowest ratio. If multiple workloads share the same lowest ratio, then one will be selected at random.
+Test Selection Algorithm:
+
+1. Identify all tests which the machine is capable of completing. Filter that list down such that only the highest priority tests remain. If the machine was run with `--focus`, and some of the focused engines appear in the list, then remove all engines which are not focused. These are the candidates for assignment.
+2. Determine how many threads are currently assigned to each of the candidate tests. If the machine is not going to be **focus-assigned**, then ignore the thread contribution to the candidate tests that come from other **focus-assigned** machines. 
+
+
+WIP ABOVE
+----
 
 ### Concurrency Settings
 
