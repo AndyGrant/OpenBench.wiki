@@ -24,7 +24,7 @@ There are four critical components at play when a worker requests a workload.
 
 5. Compute the fair resource ratio. This is the total number of threads on the candidate tests, divided by the sum of the effective throughputs. In our example, this would be 0.016. From this, we see that Test #1 is getting twice as many resources as would be fair, and Test #2 is only getting half the resources as would be fair.
 
-6. For efficiency, we would like the machines to repeat the same workload multiple times, to reduce overhead on downloading and building engines. If the machine 's most recent workload is in our candidates, and no machine is receiving less than 75% of the fair amount of resources, then repeat the same test.
+6. For efficiency, we would like the machines to repeat the same workload multiple times, to reduce overhead on downloading and building engines. If the machine 's most recent workload is in our candidates, and no workload is receiving less than 75% of the fair amount of resources, then repeat the same workload.
 
 7. If any of the candidate tests have a ratio of 0, select from all tests with a ratio of 0, using the throughput of each test for random weighting.
 
