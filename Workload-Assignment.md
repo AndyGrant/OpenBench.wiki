@@ -26,9 +26,7 @@ There are four critical components at play when a worker requests a workload.
 
 6. For efficiency, we would like the machines to repeat the same workload multiple times, to reduce overhead on downloading and building engines. If the machine 's most recent workload is in our candidates, and no workload is receiving less than 75% of the fair amount of resources, then repeat the same workload.
 
-7. If any of the candidate workloads have a ratio of 0, select from all workloads with a ratio of 0, using the throughput of each workload for random weighting.
-
-8. Otherwise, return the workload which has the lowest ratio. If many workloads have a shared lowest ratio, select from them at random, without throughput weighting.
+7. Return the workload which has the lowest ratio. If many workloads have a shared lowest ratio, select from them at random, using the effective throughput for weighting.
 
 ----
 
