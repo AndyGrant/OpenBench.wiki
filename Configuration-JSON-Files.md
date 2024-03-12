@@ -117,52 +117,65 @@ This is most commonly used for having and STC and LTC button, for 2-stage testin
             "dev_options"      : "Threads=1 Hash=8",
             "dev_time_control" : "10.0+0.10"
         },
+    },
+
+    "datagen_presets" : {
+
+        "default" : {
+            "win_adj"       : "None",
+            "draw_adj"      : "None",
+            "workload_size" : 128
+        },
+
+        "40k Nodes" : {
+            "both_options"      : "Threads=1 Hash=16",
+            "both_time_control" : "N=40000"
+        }
     }
 ```
 
-|Name|Tests|Tunes|Description|
-|-|-|-|-|
-|`both_branch`|Yes|No|Sets both the dev_branch and base_branch|
-|`both_bench`|Yes|No|Sets both the dev_bench and base_bench|
-|`both_network`|Yes|No|Sets both the dev_network and base_network|
-|`both_options`|Yes|No|Sets both the dev_options and base_options|
-|`both_time_control`|Yes|No|Sets both the dev_time_control and base_time_control|
-||
-|`dev_branch`|Yes|Yes|Sets the Branch for the Dev Engine|
-|`dev_bench`|Yes|Yes|Sets the Bench for the Dev Engine|
-|`dev_network`|Yes|Yes|Sets the Network for the Dev Engine|
-|`dev_options`|Yes|Yes|Sets the Options for the Dev Engine|
-|`dev_time_control`|Yes|Yes|Sets the Time Control for the Dev Engine|
-||
-|`base_branch`|Yes|Yes|Sets the Branch for the Base Engine|
-|`base_bench`|Yes|Yes|Sets the Bench for the Base Engine|
-|`base_network`|Yes|Yes|Sets the Network for the Base Engine|
-|`base_options`|Yes|Yes|Sets the Options for the Base Engine|
-|`base_time_control`|Yes|Yes|Sets the Time Control for the Base Engine|
-||
-|`test_bounds`|Yes|No|Sets the SPRT elo bounds. Implies an `SPRT` test type|
-|`test_confidence`|Yes|No|Sets the SPRT error bounds. Implies an `SPRT` test type|
-|`test_max_games`|Yes|No|Sets the total games to play. Implies a `GAMES` test type|
-||
-|`spsa_reporting_type`|No|Yes|Either `BULK` or `BATCHED`. See the Creating Tunes wikipage|
-|`spsa_distribution_type`|No|Yes|Etiher `SINGLE` or `MULTIPLE`. See the Creating Tunes wikipage|
-|`spsa_alpha`|No|Yes|See the Creating Tunes wikipage|
-|`spsa_gamma`|No|Yes|See the Creating Tunes wikipage|
-|`spsa_A_ratio`|No|Yes|See the Creating Tunes wikipage|
-|`spsa_pairs_per`|No|Yes|Number of game pairs to play, per point. 
-|`spsa_iterations`|No|Yes|Number of points to evaluate|
-||
-|`book_name`|Yes|Yes|Desired Opening Book|
-|`upload_pgns`|Yes|Yes|Either `FALSE`, `COMPACT`, or `VERBOSE`|
-|`priority`|Yes|Yes|Refer to the Creating Tests wikipage|
-|`throughput`|Yes|Yes|Refer to the Creating Tests wikipage|
-|`workload_size`|Yes|No|Refer to the Creating Tests wikipage|
-|`syzygy_wdl`|Yes|Yes|Syzygy WDL Tables. `DISABLED`, `OPTINAL`, or `<N>-MAN`|
-||
-|`syzygy_adj`|Yes|Yes|Syzygy Adjudication. `DISABLED`, `OPTINAL`, or `<N>-MAN`|
-|`win_adj`|Yes|Yes|`None`, or `movecount=<X> score=<Y>`|
-|`draw_adj`|Yes|Yes|`None` or `movenumber=<X> movecount=<Y> score=<Z>`|
+**Options for all Workload Types**
 
+| Name | Description | Name | Description |
+|-|-|-|-|
+|`both_branch`      | Sets both the `dev_branch` and `base_branch`             | `dev_branch`       | Sets the Branch for the Dev Engine                       |
+|`both_bench`       | Sets both the `dev_bench` and `base_bench`               | `dev_bench`        | Sets the Bench for the Dev Engine                        |
+|`both_network`     | Sets both the `dev_network` and `base_network `          | `dev_network`      | Sets the Network for the Dev Engine                      |
+|`both_options`     | Sets both the `dev_options` and `base_options`           | `dev_options`      | Sets the Options for the Dev Engine                      |
+|`both_time_control`| Sets both the `dev_time_control` and `base_time_control` | `dev_time_control` | Sets the Time Control for the Dev Engine                 |
+|`book_name`        | Desired Opening Book                                     | `syzygy_wdl`       | Syzygy WDL Tables. `DISABLED`, `OPTINAL`, or `<N>-MAN`   |
+|`upload_pgns`      | Either `FALSE`, `COMPACT`, or `VERBOSE`                  | `syzygy_adj`       | Syzygy Adjudication. `DISABLED`, `OPTINAL`, or `<N>-MAN` |
+|`priority`         | Refer to the Creating Tests wikipage                     | `win_adj`          | `None`, or `movecount=<X> score=<Y>`                     |
+|`throughput`       | Refer to the Creating Tests wikipage                     | `draw_adj`         | `None` or `movenumber=<X> movecount=<Y> score=<Z>`       |
+
+**Additional options for SPRT Workloads**
+
+| Name | Description | Name | Description |
+|-|-|-|-|
+|`base_branch`|Sets the Branch for the Base Engine|`test_bounds`|Sets the SPRT elo bounds. Implies an `SPRT` test type|
+|`base_bench`|Sets the Bench for the Base Engine|`test_confidence`|Sets the SPRT error bounds. Implies an `SPRT` test type|
+|`base_network`|Sets the Network for the Base Engine|`test_max_games`|Sets the total games to play. Implies a `GAMES` test type|
+|`base_options`|Sets the Options for the Base Engine|`workload_size`|Refer to the Creating Tests wikipage|
+|`base_time_control`|Sets the Time Control for the Base Engine|||
+
+**Additional options for SPSA Workloads**
+
+| Name | Description | Name | Description |
+|-|-|-|-|
+|`spsa_reporting_type`|Either `BULK` or `BATCHED`. See the Creating Tunes wikipage|`spsa_alpha`|See the Creating Tunes wikipage|
+|`spsa_distribution_type`|Etiher `SINGLE` or `MULTIPLE`. See the Creating Tunes wikipage|`spsa_gamma`|See the Creating Tunes wikipage|
+|`spsa_pairs_per`|Number of game pairs to play, per point|`spsa_A_ratio`|See the Creating Tunes wikipage|
+|`spsa_iterations`|Number of points to evaluate|||
+
+**Additional options for DATAGEN Workloads**
+
+| Name | Description | Name | Description |
+|-|-|-|-|
+|`base_branch`|Sets the Branch for the Base Engine|`datagen_max_games`|Sets the total number of games to generate|
+|`base_bench`|Sets the Bench for the Base Engine|`datagen_custom_genfens`|Additional arguments passed via `genfens` interface|
+|`base_network`|Sets the Network for the Base Engine|`datagen_play_reverses`|Repeat openings as White and Black for each engine|
+|`base_options`|Sets the Options for the Base Engine|`workload_size`|Refer to the Creating Tests wikipage|
+|`base_time_control`|Sets the Time Control for the Base Engine|||
 
 ***
 
