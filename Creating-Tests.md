@@ -1,6 +1,6 @@
-The `Create Test` button on the OpenBench sidebar can be used to create SPRT tests, as well as to play a fixed number of games between two engines. The test creation page has 6 subsections of fields to fill out. The vast majority of this form will be prefilled, if your instance and engine are configured optimally. Below, each subsection will be explained in detail.
+The `Create Test` button on the OpenBench sidebar can be used to create SPRT tests, as well as to play a fixed number of games between two engines. The test creation page has 6 subsections of fields to fill out. The vast majority of this form will be pre-filled if your instance and engine are configured optimally. Below, each subsection will be explained in detail.
 
-When attempting to create a Test, OpenBench will verify all of the input fields, and display error messages for all issues in the web browser. This should help to rectify the issues. Also, OpenBench will display a warning, informing you that the `Base` branch appears to be ahead of the `Dev` branch. This can be ignored, but helps to indicate cases where someone else has pushed to the `Base` branch without your knowledge.
+When attempting to create a Test, OpenBench will verify all of the input fields, and display error messages for all issues in the web browser. This should help to rectify the issues. Also, OpenBench will display a warning, informing you that the `Base` branch _appears _to be ahead of the `Dev` branch. This can be ignored, but helps to indicate cases where someone else has pushed to the `Base` branch without your knowledge.
 
 ### Engines
 
@@ -14,9 +14,9 @@ Additionally, you must fill out the `Source` field for each engine. This will be
 
 ### Engine Settings
 
-There are two sections of fields, one for `Dev` and one for `Base`. The `Branch` field can be used to provide the Github branch you would like to use. This can also be a Github tag, and a full-length commit sha. If OpenBench fails to locate the branch / tag / sha that you provided, it will notify you after attempting to create the test. **Note:** The Base Branch will auto-fill based on the engine configuration. Typically to `master`, or `main`.
+There are two sections of fields, one for `Dev` and one for `Base`. The `Branch` field can be used to provide the Github branch you would like to use. This can also be a Github tag, and a full-length commit sha. If OpenBench fails to locate the ref that you provided, it will notify you after attempting to create the test. **Note:** The Base Branch will auto-fill based on the engine configuration. Typically to `master`, or `main`.
 
-Next is the `Bench` field. This defaults to `"Autofill"`. If left untouched, OpenBench will attempt to parse the most recent commit message on each branch, to determine the bench. There are a number of accepted formats, but a simple one is:  `bench 1234567`. For ease of use, it is advised to always commit bench values.
+Next is the `Bench` field. This defaults to `"Autofill"`. If left untouched, OpenBench will attempt to parse the most recent commit message on each branch, to determine the bench. There are a number of accepted formats, but a simple one is:  `bench 1234567`. For ease of use, it is advised to always commit bench values. You can refer to `Client/bench.py`'s `parse_stream_output()` function to learn more about the regex parsing.
 
 Next is the `Network` field. This will contain a dropdown list of all of the Networks uploaded to the framework for a specific engine. You may select from any, but be aware of whether the branch you selected is able to use the network you selected. **Note:** The Network will default to the current "default Network" for the engine. This can be seen, and selected, in the Networks page, found on the OpenBench sidebar.
 
@@ -27,20 +27,20 @@ Lastly, we have the `Time` field. A number of formats are supported. They are de
 | Type | Format | Description |
 | - | - | - |
 | Fischer | `10.0+0.10` | Base time in seconds, + (optional) increment in seconds |
-| Cyclic | `40/10.0 + 1.0` | Moves per time addition, size of time addition, + (optional) increment in seconds |
+| Cyclic | `40/10.0+1.0` | Moves per time addition, size of time addition, + (optional) increment in seconds |
 | Fixed Depth | `D=10` | Fixed depth searches, with infinite time |
 | Fixed Nodes | `N=10000` | Fixed node searches, with infinite time |
 | Fixed MoveTime| `MT=1000` | Search for exact amount of time, for each move. An overhead is provided |
 
 ### Test Settings
 
-The `Opening Book` dropdown allows you to select from the books configured in `Books.json`. Both EPD and PGN formats are supported. Books that contain the phrase `"FRC"` or `"960"` are assumed to be Fischer random. As a result, you need not set Fischer Random or Double-Fischer Random explicitly. 
-
 The `Test Mode` dropdown allows for `SPRT` tests, and for `Fixed Games` tests. For SPRT tests, the `Bounds` and `Confidence` must be set. The format for both of these fields is `[lower, upper]`. The Bounds field refers to the elo bounds of the null and alternate hypothesis. Take a look at the [fishtest SPRT Calculator](https://tests.stockfishchess.org/sprt_calc?elo-model=Normalized&elo-0=0&elo-1=2&draw-ratio=0.49&rms-bias=191) to learn more. The Confidence refers to the type I and type II errors, refered to as alpha and beta in the fishtest page. Generally, a value of 0.05 is a good value. For Fixed Games tests, an upper bound on the number of games, `Max Games` must be set. 
 
 **Note:** These fields can be auto-filled by the configuration buttons mentioned before.
 
 ### General Settings
+
+The `Opening Book` dropdown allows you to select from the books configured in `Books.json`. Both EPD and PGN formats are supported. Books that contain the phrase `"FRC"` or `"960"` are assumed to be Fischer random. As a result, you need not set Fischer Random or Double-Fischer Random explicitly. 
 
 `Priority` is used to create an order of test completion. A worker will always take the highest priority test that they are able to play. If there is a priority 1 test, and a priority 0 test,  but the worker cannot complete the priority 1 test ( Can't build the engine; Missing the token; Lacks other requirements; ... ), the priority 0 test will be assigned.
 
