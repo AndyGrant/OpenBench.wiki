@@ -1,6 +1,6 @@
 **Running Your Own Instance:**
 1. [Creating Your OpenBench Instance](https://github.com/AndyGrant/OpenBench/wiki/Creating-Your-OpenBench-Instance)
-2. [Configuring Your OpenBench Instance](https://github.com/AndyGrant/OpenBench/wiki/Configuration-JSON-Files)
+2. [Configuring Your OpenBench Instance](https://github.com/AndyGrant/OpenBench/wiki/Configuring-Your-OpenBench-Instance)
 
 **Typical OpenBench Workflows:**
 1. [Creating SPRT and Fixed-Game Tests](https://github.com/AndyGrant/OpenBench/wiki/Creating-Tests)
