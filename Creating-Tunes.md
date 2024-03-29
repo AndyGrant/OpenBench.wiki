@@ -8,7 +8,17 @@ Instead, what SPSA does is it takes a set of params `P = { p0, p1, ... }`, and t
 
 Before moving on, we will introduce two values, `C_end` and `R_end`. These are constant inputs provided to the SPSA mechanism, for each variable we want to tune. `C_end` acts as a sort of step size. When creating `P_white` and `P_black`, we will either add or subtract the value of `C_end` for a given parameter. So in the above, the `C_end` vector was `{ 3, 1, ... }`. We'll note that `C_end` is the final value, and the actual vector `C` starts a bit higher, and the step size decreases as we near the end of the tuning session. `R_end` is an analog for learning rate, and starts a bit higher in the same way as `C_end`. When given some gradient ( a game-pair result ), we will adjust `P` by `C x R`.
 
-An ideal value for `R_end` is `0.0020`. An ideal value for `C_end` might be about 1/20th the reasonable range of a variable. It is very important that the values for `C_end` are selected well. They should be large enough to conceivably produce a difference in strength in the engine, but not much more. It is also critical that when tuning integers, the value is at least `0.500`. Otherwise two points might be the same.
+An ideal value for `R_end` is `0.0020`. An ideal value for `C_end` might be about 1/20th the reasonable range of a variable. It is very important that the values for `C_end` are selected well. They should be large enough to conceivably produce a difference in strength in the engine, but not much more. 
+
+### An Important Caveat
+
+OpenBench allows you to tune floating point parameters, but when using integers, there are some potential pitfalls. Traditionally, you must set `C_end` to be at least `0.50` for integer parameters, otherwise it is possible that `x + C_end` might equal `x - C_end`. **To get around this, OpenBench raises C at each step for integer parameters to be at least `C_end`. This means you can provide any `C_end` value you want, but note from above that the adjustment step depends linearly on C. A value of 0.00 for `C_end` will result in the parameter never moving.**
+
+You might encounter this issue when attempting to tune very small, very volatile values, such as concepts like the base reduction for Null Move Pruning, or perhaps the depth condition for Singular Extensions. In the case of the Null Move Pruning reduction, a typical value is `R=3`. You might attempt to tune this between 0 and 6. With a `C_end` of `0.50`, the `C` values for the first iterations could be multiple times larger, leading to playing `R=1` against `R=5`. This change is too extreme, and will cause the parameter to soar towards one direction, well past the optima. A remedy in this case, is to merge the base value with other things, like the depth and eval conditions. That way you can tune with additional granularity.
+
+In the case of Singular Extension depth, we once again would get extreme results if our current depth threshold is `8`, and suddenly we start testing `5` against `10`. In this case, you might consider setting `C_end=0.10`, and then multiply `R_end` by a factor. This will help ensure that all games are played with a minimal (`1`) difference in the threshold, without lowering the learning rate too greatly. 
+
+There is no easy answer to the above issues. I personally refer to these types of parameters as "poisoned parameters", because without very good hyper-parameter selection, they have the ability to poison an entire tuning session. I have taken lengthy notes of my experience here in Torch, and can provide some insight upon request.
 
 ### SPSA Methodologies
 
