@@ -1,6 +1,6 @@
 **OpenBench Interface Compliance:**
-1. [Requirements For Public Engines](https://github.com/AndyGrant/OpenBench/wiki/Requirements-For-Public-Engines)
-2. Requirements for Private Engines
+1. [OpenBench Compliance Requirements for Public Engines](https://github.com/AndyGrant/OpenBench/wiki/Requirements-For-Public-Engines)
+2. OpenBench Compliance Requirements for Private Engines
 
 **Running Your Own Instance:**
 1. [Creating Your OpenBench Instance](https://github.com/AndyGrant/OpenBench/wiki/Creating-Your-OpenBench-Instance)
