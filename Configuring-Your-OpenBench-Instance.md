@@ -40,12 +40,37 @@ Next we have a very simple list of books. Each entry here is expected to have a 
 
 Lastly, we have a very simple list of engines. This behaves in the exact same way as the list of books. We expect to find `Engines/Ethereal.json`, for the example config above. The server will attempt to validate the config, and exit with error messages if there are issues.
 
+***
+
+## Book Configuration: `Books/<book>.json`
+
+Book configurations are by far the most simple. Each opening book will have its own `Books/<book>.json` file. To enable the book, you'll simply include the name of the book in the primary congfiguration file (`Config/config.json`). Below is an example. 
+
+```json
+{
+    "sha"     : "6bf81e1ada6a3306bbc8356f7bca1e2984a2828d658799992d5443b7179c934d",
+    "source"  : "https://raw.githubusercontent.com/AndyGrant/openbench-books/master/3moves_FRC.epd.zip"
+}
+```
+
+The books can be hosted anywhere on the internet, although all examples present in this repo are hosted on `AndyGrant/openbench-books`. Github is recommended, however, as other hosting platforms have not been tested. The sha is obtained through the following example process. 
+
+```python
+>>> import hashlib
+>>> with open('3moves_FRC.epd') as fin:
+...   content = fin.read().encode('utf-8')
+...   print (hashlib.sha256(content).hexdigest())
+...
+6bf81e1ada6a3306bbc8356f7bca1e2984a2828d658799992d5443b7179c934d
+```
+
+Lastly, it is important that the books be stored in .zip format, as workers expect this. Books can be either PGN or EPD. Additionally, any book containing the case-insensitive text `FRC` or `960` is assumed to be a Fischer-Random book. Double-Fischer random books are still considered Fischer-Random when it comes to Cutechess.
 
 ***
 
 ## Engine Configuration: `Engines/<engine>.json`
 
-Engine configurations have four components. Basic settings, Build settings, Test Presets, and Tune Presets. We will break the file into four parts and explain each one as we go, using a minimal version of Ethereal as the example. For full references, dozens of engines have configuration files in `AndyGrant/OpenBench`. 
+Engine configurations have five components. Basic settings, Build settings, Test Presets, and Tune Presets, Datagen Presets. We will break the file into a few parts and explain each one as we go, using a minimal version of Ethereal as the example. For full references, dozens of engines have configuration files in `AndyGrant/OpenBench`. 
 
 **Basic Settings:**
 ```json
@@ -79,7 +104,7 @@ Engine configurations have four components. Basic settings, Build settings, Test
 
 **Workload Presets:**
 
-Workload presets are used to auto-fill the test and tune creation pages. Each non-default entry in the preset creates a preset button, which can be clicked to immediately fill fields in a default way. When loading a workload creation page, the `default` settings will first be used to initialize the fields. Afterwards, the `STC` settings will, if present. From that point on, manual changes, or manually clicking other presets will allow additional changes.
+Workload presets are used to auto-fill the various workload creation pages. Each non-default entry in the preset creates a preset button, which can be clicked to immediately fill fields in a default way. When loading a workload creation page, the `default` settings will first be used to initialize the fields. Afterwards, the `STC` settings will, if present. From that point on, manual changes, or manually clicking other presets will allow additional changes.
 
 This is most commonly used for having and STC and LTC button, for 2-stage testing. It can also be used to speed up the creation of any number of tests, such as regression tests, tests against specific versions, tests with specific books, tunes with specific settings, etc. Beneath the json is a list of all supported options. The server will verify the correctness of any supplied config.
 ```json
@@ -107,10 +132,6 @@ This is most commonly used for having and STC and LTC button, for 2-stage testin
             "book_name"              : "UHO_4060_v2.epd",
             "win_adj"                : "movecount=3 score=400",
             "draw_adj"               : "movenumber=40 movecount=8 score=10",
-            "spsa_reporting_type"    : "BULK",
-            "spsa_distribution_type" : "MULTIPLE",
-            "spsa_iterations"        : 25000,
-            "spsa_pairs_per"         : 8
         },
 
         "STC" : {
@@ -176,29 +197,3 @@ This is most commonly used for having and STC and LTC button, for 2-stage testin
 |`base_network`|Sets the Network for the Base Engine|`datagen_play_reverses`|Repeat openings as White and Black for each engine|
 |`base_options`|Sets the Options for the Base Engine|`workload_size`|Refer to the Creating Tests wikipage|
 |`base_time_control`|Sets the Time Control for the Base Engine|||
-
-***
-
-## Book Configuration: `Books/<book>.json`
-
-Book configurations are by far the most simple. Each opening book will have its own `Books/<book>.json` file. To enable the book, you'll simply include the name of the book in the primary congfiguration file (`Config/config.json`). Below is an example. 
-
-```json
-{
-    "sha"     : "6bf81e1ada6a3306bbc8356f7bca1e2984a2828d658799992d5443b7179c934d",
-    "source"  : "https://raw.githubusercontent.com/AndyGrant/openbench-books/master/3moves_FRC.epd.zip"
-}
-```
-
-The books can be hosted anywhere on the internet, although all examples present in this repo are hosted on `AndyGrant/openbench-books`. Github is recommended, however, as other hosting platforms have not been tested. The sha is obtained through the following example process. 
-
-```python
->>> import hashlib
->>> with open('3moves_FRC.epd') as fin:
-...   content = fin.read().encode('utf-8')
-...   print (hashlib.sha256(content).hexdigest())
-...
-6bf81e1ada6a3306bbc8356f7bca1e2984a2828d658799992d5443b7179c934d
-```
-
-Lastly, it is important that the books be stored in .zip format, as workers expect this. Books can be either PGN or EPD. Additionally, any book containing the case-insensitive text `FRC` or `960` is assumed to be a Fischer-Random book. Double-Fischer random books are still considered Fischer-Random when it comes to Cutechess.
