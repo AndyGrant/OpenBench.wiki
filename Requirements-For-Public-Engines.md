@@ -10,5 +10,4 @@ One of the primary purposes of OpenBench is to be able to provide a single testi
 - **All engines must be deterministic across multiple runs, on all supported machines.** Every client will bench your engine, and they must produce the same nodes result every time. For example, Zobrist keys should be generated with an initial seed. Some very complex non-determinism can arise when mixing AVX and AVX2+ machines. For more information on that, ask in the OpenBench Discord's #openbench-support channel.
 - **All engines using the Networks feature on OpenBench must support compilation with EVALFILE= to embed Networks.** Its considered a bad idea to commit large binary files to git repos, so OpenBench allows uploading Network files, and compiling them into the engine. If a Network file is specified, it will be downloaded, and the make command will include `EVALFILE=/path/to/network-ABCEDFEGH`. Your build process must embed the weights inside the engine binary.
 
-## Instruction Set & Platform Support
-
+## Platform & Instruction Set Support
