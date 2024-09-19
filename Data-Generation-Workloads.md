@@ -7,7 +7,9 @@ When testing engines, opening books are used. These books tend to have at most a
 ./engine "genfens N seed S book <None|Books/my_book.epd> <?extra>" "quit"
 ```
 
-`N` is the number of openings that you must generate. `S` is a seed, given uniquely to each workload and worker, to allow you to seed random number generation better. The `book`, possibly to be used as a starting point for your generation, may be passed. A value of `None` is also possible. Lastly, there is room for any additional arguments that you want, which can be provided when creating the Datagen workload.
+`N` is the number of openings that you must generate. `S` is a seed, given uniquely to each workload and worker, to allow you to seed random number generation better. The seed is an unsigned 64-bit value. The upper 32-bits are the Workloads ID, and the lower 32-bits are the book offset, had this been a normal workload.
+
+The `book`, possibly to be used as a starting point for your generation, may be passed. A value of `None` is also possible. Lastly, there is room for any additional arguments that you want, which can be provided when creating the Datagen workload.
 
 It is expected that your engine will print `N` outputs to `stdout`, with each line having the form of `info string genfens <fen>`. OpenBench will run multiple copies of your engine at once to do this, so there is no need to implement any sort of multi-threaded generation internally. Additionally, it might be a good idea to limit or disable that vast majority of UCI output during generation, just to reduce overhead.
 
