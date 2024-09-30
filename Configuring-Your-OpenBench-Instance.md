@@ -64,7 +64,7 @@ The books can be hosted anywhere on the internet, although all examples present 
 6bf81e1ada6a3306bbc8356f7bca1e2984a2828d658799992d5443b7179c934d
 ```
 
-Lastly, it is important that the books be stored in .zip format, as workers expect this. Books can be either PGN or EPD. Additionally, any book containing the case-insensitive text `FRC` or `960` is assumed to be a Fischer-Random book. Double-Fischer random books are still considered Fischer-Random when it comes to Cutechess.
+Lastly, it is important that the books be stored in .zip format, as workers expect this. Books can be either PGN or EPD. The book file must end in either `.pgn` or `.epd`. Additionally, any book containing the case-insensitive text `FRC` or `960` is assumed to be a Fischer-Random book. Double-Fischer random books are still considered Fischer-Random when it comes to Cutechess.
 
 ***
 
