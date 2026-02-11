@@ -52,7 +52,7 @@ python3 manage.py migrate --run-syncdb
 ## Step 2: Setting up Nginx as a reverse Proxy
 
 ```
-sudo apt install nginx certbot python3-certbot-nginx
+sudo apt install nginx
 sudo vi /etc/nginx/sites-available/openbench
 ```
 
@@ -81,3 +81,53 @@ sudo ln -s /etc/nginx/sites-available/openbench /etc/nginx/sites-enabled/
 sudo nginx -t
 sudo systemctl reload nginx
 ```
+
+## Step 3: Running with Gunicorn, and Obtaining Certificates
+
+```
+# Run the server; and keep it running for the next steps
+pip3 install gunicorn
+gunicorn OpenSite.wsgi:application --bind 127.0.0.1:8000 --workers 3
+```
+
+```
+# This will automatically update your nginx config for OpenBench
+sudo certbot --nginx -d example.com
+```
+
+At this point, your nginx config should look something like the one below. You should now be able to access the site over https. At this point, the only thing left that you might need to do is open ports 80 or 443. 
+
+```
+server {
+    server_name example.com;
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    client_max_body_size 250M;
+
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/example.com/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+
+}
+
+server {
+    if ($host = example.com) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+    listen 80;
+    server_name example.com;
+    return 404; # managed by Certbot
+}
+```
+
