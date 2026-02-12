@@ -58,7 +58,7 @@ sudo vi /etc/nginx/sites-available/openbench
 
 Note that this is on port 80 (http) for now. This will get updated for us after we create our certs.
 
-```
+```nginx
 server {
     listen 80;
     server_name example.com; # <--- Your domain here
@@ -97,7 +97,7 @@ sudo certbot --nginx -d example.com
 
 At this point, your nginx config should look something like the one below. You should now be able to access the site over https. At this point, the only thing left that you might need to do is open ports 80 or 443. 
 
-```
+```nginx
 server {
     server_name example.com;
 
