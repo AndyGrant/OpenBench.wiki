@@ -3,7 +3,7 @@ The previous steps demonstrate how to run the openbench using the django webserv
 
 ## Step #1: Preparing a MySQL Database
 
-```
+```sh
 # Get the python package. You can try simply pip3 install mysqlclient, but that likely will fail
 sudo apt-get install python3-dev default-libmysqlclient-dev
 sudo MYSQLCLIENT_CFLAGS="-I/usr/include/mysql" MYSQLCLIENT_LDFLAGS="-L/usr/lib/x86_64-linux-gnu -lmysqlclient" pip3 install mysqlclient
@@ -28,7 +28,7 @@ mysql -u root -p
 
 Next, you need to modify the contents of `OpenSite/settings.py`. You do not want to commit these changes. If you want to be able to commit the changes, you might consider an ENV file that contains this information, that you load in the python code.
 
-```
+```python
 DATABASES = {
     'default': {
         'ENGINE'  : 'django.db.backends.mysql',
@@ -41,7 +41,7 @@ DATABASES = {
 }
 ```
 
-```
+```sh
 # Fully prepare the database, using the migrations in the Repo
 # You should never be running makemigrations as a general OpenBench instance runner
 
@@ -51,7 +51,7 @@ python3 manage.py migrate --run-syncdb
 
 ## Step 2: Setting up Nginx as a reverse Proxy
 
-```
+```sh
 sudo apt install nginx
 sudo vi /etc/nginx/sites-available/openbench
 ```
@@ -75,7 +75,7 @@ server {
 }
 ```
 
-```
+```sh
 # Enable the site; test the config; reload nginx
 sudo ln -s /etc/nginx/sites-available/openbench /etc/nginx/sites-enabled/
 sudo nginx -t
@@ -84,13 +84,13 @@ sudo systemctl reload nginx
 
 ## Step 3: Running with Gunicorn, and Obtaining Certificates
 
-```
+```sh
 # Run the server; and keep it running for the next steps
 pip3 install gunicorn
 gunicorn OpenSite.wsgi:application --bind 127.0.0.1:8000 --workers 3
 ```
 
-```
+```sh
 # This will automatically update your nginx config for OpenBench
 sudo certbot --nginx -d example.com
 ```
@@ -139,7 +139,7 @@ As a general user now, you might just continue to merge `AndyGrant/OpenBench/mas
 
 Also, some general maintenance, there are a number of models in the database that don't _actually_ matter. You are free to delete all Result, Machine, LogEvent, and PGN objects whenever you like. That can be done with the following code snippet. You can follow this up by deleting all `event*` files in `Media/`. 
 
-```
+```python
 python3 manage.py shell
 >>> from OpenBench.models import *
 >>> Result.objects.all().delete()
