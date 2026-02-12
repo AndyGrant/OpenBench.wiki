@@ -131,3 +131,19 @@ server {
 }
 ```
 
+## Step 4: Going forward
+
+At this point, you should have the server running whenever you fire up the Gunicorn command. And your clients should be connecting over HTTPs, only utilizing the HTTP redirect for simple web browsing. At some point, your certs will expire, but the certbot steps will have created a cron-job to renew them. Hopefully that all works.
+
+As a general user now, you might just continue to merge `AndyGrant/OpenBench/master` into your own repo now and again. That is annoying because the `Config/config.json` will change, and you'll have to manually handle that. Aside from that, the only steps you should need to do are a `python3 manage.py migrate` everytime you sync with `master`, in case new database migrations have been created. You'll want to take the server offline to do this. It is a good idea to backup your database every now and again. That can be done very easily, by dumping the contents to a `.json` file via `python3 manage.py dumpdata > backup.json`.
+
+Also, some general maintenance, there are a number of models in the database that don't _actually_ matter. You are free to delete all Result, Machine, LogEvent, and PGN objects whenever you like. That can be done with the following code snippet. You can follow this up by deleting all `event*` files in `Media/`. 
+
+```
+python3 manage.py shell
+>>> from OpenBench.models import *
+>>> Result.objects.all().delete()
+>>> Machine.objects.all().delete()
+>>> LogEvent.objects.all().delete()
+>>> PGN.objects.all().delete()
+```
