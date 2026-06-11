@@ -1,5 +1,7 @@
 The previous steps demonstrate how to run the openbench using the django webserver, on localhost, with sqlite3 as the database. In practice, django is not intended to run the web-server, and instead something like Gunicorn, sitting behind a nginx reverse-proxy, is. Additionally, sqlite3 does not support concurrent database access, and is really not adequate. We prefer to use MySQL.
 
+**An important note**: OpenBench performs a graceful shutdown upon receiving a SIGTERM or SIGINT. That graceful shutdown ensures that no lock files are left sitting around; and that all writes to PGN archives are completed. Sending SIGKILL can cause your archive to become corrupted quite easily. `pkill -TERM gunicorn` is a fairly reasonable way to shut down the server, after waiting for the processes to all exit.
+
 
 ## Step #1: Preparing a MySQL Database
 
