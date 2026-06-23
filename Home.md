@@ -9,8 +9,7 @@
 3. [Creating Data Generation Workloads](https://github.com/AndyGrant/OpenBench/wiki/Data-Generation-Workloads)
 
 **OpenBench Compliance for Engines:**
-1. [OpenBench Compliance Requirements for Public Engines](https://github.com/AndyGrant/OpenBench/wiki/Requirements-For-Public-Engines)
-2. OpenBench Compliance Requirements for Private Engines
+1. [OpenBench Compliance Requirements](https://github.com/AndyGrant/OpenBench/wiki/Requirements-For-Public-Engines)
 
 **Understanding Specifics:**
 1. [How OpenBench Distributes Workloads](https://github.com/AndyGrant/OpenBench/wiki/Workload-Assignment)
