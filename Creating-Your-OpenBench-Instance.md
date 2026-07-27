@@ -21,7 +21,6 @@ $ conda activate py-ob
 $ pip3 install -r requirements.txt
 
 # Creates the database, and an initial migration 
-$ python3 manage.py makemigrations OpenBench
 $ python3 manage.py migrate
 
 # Creates the superuser. This is is for dealing with the Admin pages, not for general use.
